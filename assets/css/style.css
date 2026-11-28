@@ -5910,3 +5910,22 @@ html, body { overflow-x: clip; }
 .archive-video-card .source-note{margin-top:12px;font-size:.82rem}
 @media(max-width:640px){.archive-visual-grid,.archive-video-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.archive-video-play span{transition:none}}
+
+/* Retrato quadrado e navegação compacta do idealizador. */
+.founder-portrait-square picture,.home-founder-story .home-founder-photo.founder-portrait-square picture{display:block;aspect-ratio:1;overflow:hidden;background:#e8e2da;border-radius:4px}
+.founder-portrait-square picture img,.home-founder-story .home-founder-photo.founder-portrait-square picture img{display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;object-position:58% center}
+.founder-portrait.founder-portrait-square{max-width:420px}
+.founder-topics{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:10px;margin-top:30px;border:0;padding:0}
+.founder-topics a{display:inline-flex;align-items:center;gap:12px;padding:10px 15px;border:1px solid #d8d2ca;border-radius:4px;font-size:clamp(14px,1.5vw,17px);font-weight:600;color:inherit;text-decoration:none;background:transparent}
+.founder-topics a:hover,.founder-topics a:focus-visible{color:var(--red);border-color:var(--red)}
+.founder-topics a span{color:var(--red);font-size:14px}
+.founder-section-nav{padding-block:24px 32px}
+.founder-nav-label{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px;color:var(--muted)}
+.founder-section-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.founder-section-links a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:12px 15px;border:1px solid #d8d2ca;border-radius:4px;background:rgba(255,255,255,.36);color:inherit;text-decoration:none;font-size:14px;font-weight:600;transition:background .18s,border-color .18s,color .18s}
+.founder-nav-arrow{color:var(--red);font-size:18px;flex-shrink:0}
+.founder-section-links a:hover,.founder-section-links a:focus-visible{background:#fff;border-color:var(--red);color:var(--red)}
+.founder-section-links a:focus-visible,.founder-topics a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(max-width:850px){.founder-section-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.founder-section-links a{padding:10px;font-size:13px}.founder-topics{gap:7px}.founder-topics a{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.founder-section-links a{transition:none}}

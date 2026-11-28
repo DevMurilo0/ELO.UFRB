@@ -100,17 +100,14 @@
     }
   ],
   "portrait": {
-    "image": "/assets/img/idealizador/alba-entrevista-2025.webp",
-    "imageAvif": "/assets/img/idealizador/alba-entrevista-2025.avif",
-    "width": 828,
-    "height": 1472,
-    "alt": "Antônio Mateus de Carvalho Soares em entrevista sobre interiorização das universidades, conforme identificação da TV ALBA",
-    "sourceId": "alba-entrevista-indexada",
-    "credit": "Antônio Mateus em entrevista à TV ALBA · imagem do registro audiovisual, recorte de apresentação.",
-    "rightsStatus": "authorized_by_project_and_subject",
-    "sourceUrl": "https://www.instagram.com/p/DH1XwaBJlai/",
-    "sourceSlide": 1,
-    "displayCrop": "alba-interview"
+    "image": "/assets/img/idealizador/retrato-campanha-2026.jpg",
+    "width": 2048,
+    "height": 1365,
+    "alt": "Retrato em destaque durante a campanha Setembro Amarelo 2026, com sorriso e aplausos",
+    "sourceId": "acervo-fotografico-setembro-2026",
+    "credit": "Acervo da campanha Setembro Amarelo · 2026.",
+    "displayCrop": "square",
+    "sourceFileId": "1mrA8HGFWkzqjb7OQCHZndz56YOKaDjbU"
   },
   "trajectory": [
     "Seu percurso aproxima o estudo da cidade, das sociabilidades e das desigualdades das questões vividas na escola. O mestrado em Arquitetura e Urbanismo, na USP, investigou a inserção de conjuntos habitacionais populares em Salvador; no doutorado em Ciências Sociais, na UFBA, o foco passou às relações entre violência escolar e ação pública.",

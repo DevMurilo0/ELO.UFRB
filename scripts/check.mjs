@@ -314,11 +314,12 @@ for (const action of actions) {
 for (const [items, route] of [[events,"/agenda/"],[archive,"/publicacoes/"]]) {
   for (const item of items.filter(item=>item.image)) assert.ok(pages.get(route).includes(item.image),`Imagem renderizada: ${item.slug || item.id}`);
 }
-assert.ok(assetByPath.has(founder.portrait.image),"Retrato novo tem proveniência e arquivo original");
+assert.ok(assetByPath.has(founder.portrait.image) || sources.some(s=>s.id===founder.portrait.sourceId && s.files?.some(file=>file.path===founder.portrait.image)),"Retrato tem proveniência registrada");
+await access(join(root,founder.portrait.image));
 assert.ok(founder.portrait.width > 320 && founder.portrait.height > 318,"Retrato de resolução superior ao anterior");
 for (const route of ["/","/idealizador/"]) {
   assert.ok(pages.get(route).includes(founder.portrait.image));
-  assert.ok(pages.get(route).includes(founder.portrait.imageAvif));
+  if (founder.portrait.imageAvif) assert.ok(pages.get(route).includes(founder.portrait.imageAvif));
 }
 for (const html of pages.values()) {
   assert.doesNotMatch(html,/src="\/assets\/img\/idealizador\/antonio-mateus\.webp"/,"Sem retrato antigo nas páginas");
