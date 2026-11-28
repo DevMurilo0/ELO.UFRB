@@ -338,3 +338,15 @@ assert.doesNotMatch(pages.get("/idealizador/"), /<iframe/, "Player não carregad
 console.log(
   `OK: ${pages.size} páginas; ${links} referências locais; headings, metadados, âncoras, JSON-LD e integridade editorial.`,
 );
+
+// Registros complementares da página de ações: origem, imagem e vínculo editorial.
+{
+  const section = pages.get("/acoes/").match(/<section[^>]+id="registros-institucionais"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section, "Seção de registros complementares presente");
+  for (const id of ["instagram-DccAoDwKNHr","parceria-nte21","instagram-DepiEkvqjst"]) {
+    const item = archive.find(record => record.id === id);
+    assert.ok(item && actions.some(action => action.url === item.relatedUrl), `Registro relacionado: ${id}`);
+    for (const value of [item.image, item.imageAvif, item.relatedUrl, item.url]) assert.ok(section.includes(value), `Vínculo e mídia: ${id} · ${value}`);
+  }
+  assert.equal((section.match(/loading="lazy"/g) || []).length, 3);
+}

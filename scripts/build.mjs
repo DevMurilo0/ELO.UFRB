@@ -296,7 +296,21 @@ const actionFormats = [
 ]
   .map(([icon, title, description], index) => `<div class="action-format">${sectionIcon(icon, ["red", "orange", "blue", "red"][index])}<h3>${title}</h3><p>${description}</p></div>`)
   .join("");
-const actions = `${intro("Ações", "Ações do ELO INSTITUCIONAL", "Atividades, campanhas e diálogos que aproximam Universidade, sociedade civil e território.")}${actionSpotlight}<section class="section actions-intro" aria-labelledby="how-elo-works"><div class="container"><div class="major-section-heading">${sectionIcon("activity", "red")}<div>${tag("Extensão universitária")}<h2 id="how-elo-works">Como o ELO atua</h2><p>O projeto organiza diferentes formas de encontro, formação e circulação de conhecimentos.</p></div></div><div class="action-format-grid">${actionFormats}</div></div></section><section class="section archive-section"><div class="container"><div class="major-section-heading">${sectionIcon("file", "orange")}<div>${tag("Memória do projeto")}<h2>Outras ações no acervo</h2><p>Atividades documentadas por fontes oficiais, organizadas por ano.</p></div></div><div class="action-archive">${actionArchive}</div></div></section>${channels()}`;
+function actionRelatedRecords(data, esc, picture, formatDate, link) {
+  const selections = [
+    ["instagram-DccAoDwKNHr", "Abertura da campanha"],
+    ["parceria-nte21", "Pesquisa e articulação"],
+    ["instagram-DepiEkvqjst", "Educação e território"],
+  ];
+  const records = selections.map(([id, label]) => {
+    const item = data.publicationArchive.find(entry => entry.id === id);
+    if (!item || !item.image || !data.actions.some(action => action.url === item.relatedUrl)) throw new Error("Registro de ação incompleto: " + id);
+    return `<article class="archive-action"><div class="archive-action-year">${esc(item.year)}</div><figure class="archive-action-image">${picture(item)}</figure><div class="archive-action-copy"><p class="eyebrow">${esc(label)}</p><p class="place">Publicado em ${esc(formatDate(item.date))}</p><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><p class="source-note">${esc(item.imageCredit)}</p><div class="related-links">${link(item.relatedUrl, "Conheça a ação relacionada")}<a class="text-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Publicação original no Instagram <span aria-hidden="true">↗</span></a></div></div></article>`;
+  }).join("");
+  return `<section class="section archive-section" id="registros-institucionais" aria-labelledby="registros-institucionais-title"><div class="container"><div class="section-heading"><div><p class="eyebrow">Do acervo institucional</p><h2 id="registros-institucionais-title">Conexões que ampliam as ações</h2></div><p>Registros complementares de pesquisa, educação e mobilização. As datas indicam a publicação na fonte original, não necessariamente a realização de uma atividade.</p></div><div class="action-archive">${records}</div><div class="related-links">${link("/publicacoes/", "Explore o arquivo de publicações")}</div></div></section>`;
+}
+
+const actions = `${intro("Ações", "Ações do ELO INSTITUCIONAL", "Atividades, campanhas e diálogos que aproximam Universidade, sociedade civil e território.")}${actionSpotlight}<section class="section actions-intro" aria-labelledby="how-elo-works"><div class="container"><div class="major-section-heading">${sectionIcon("activity", "red")}<div>${tag("Extensão universitária")}<h2 id="how-elo-works">Como o ELO atua</h2><p>O projeto organiza diferentes formas de encontro, formação e circulação de conhecimentos.</p></div></div><div class="action-format-grid">${actionFormats}</div></div></section><section class="section archive-section"><div class="container"><div class="major-section-heading">${sectionIcon("file", "orange")}<div>${tag("Memória do projeto")}<h2>Outras ações no acervo</h2><p>Atividades documentadas por fontes oficiais, organizadas por ano.</p></div></div><div class="action-archive">${actionArchive}</div></div></section>${actionRelatedRecords(data, esc, picture, formatDate, link)}${channels()}`;
 
 const editorial = editorialPages({ data, esc, tag, link, externalLink, picture, intro, formatDate, filters });
 const idealizadorPage = editorial.idealizador;
