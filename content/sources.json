@@ -993,5 +993,113 @@
       "/assets/img/eventos/curso-pesquisa-junho-2026-original.jpg"
     ],
     "imageVerificationNote": "Arquivos recuperados do HTML público de incorporação oficial do Instagram ou do src/srcset público do post; versões de maior dimensão entregues, sem contornar login ou alterar parâmetros do CDN. Originais preservados e dimensões verificadas."
+  },
+  {
+    "id": "acervo-fotografico-setembro-2026",
+    "title": "Acervo fotográfico da 9ª Campanha Setembro Amarelo · 2026",
+    "type": "acervo cedido",
+    "source": "Fotografias fornecidas ao responsável pelo portal",
+    "verified": true,
+    "verificationStatus": "supplied_visual_material",
+    "checkedAt": "2026-11-28",
+    "notes": "Seleção visual de fotografias fornecidas para publicação. Legendas descrevem apenas o conteúdo visível e o contexto geral da campanha; não identificam pessoas sem fonte nominal. O envio ao portal foi solicitado pelo responsável; não representa licença aberta de terceiros.",
+    "files": [
+      {
+        "id": "1XpLViBhrVJd0YGg7J22go7xLr_KGsAY1",
+        "path": "/assets/img/acervo/setembro-2026/registro-3532.jpg"
+      },
+      {
+        "id": "1JnfJZIXCNp5qCxR7-6Q862E1W1AK1Fse",
+        "path": "/assets/img/acervo/setembro-2026/registro-3466.jpg"
+      },
+      {
+        "id": "1MDfO5DrTJ_g6XFHwv2eV70KVxdtobgx-",
+        "path": "/assets/img/acervo/setembro-2026/registro-3415.jpg"
+      },
+      {
+        "id": "1PCguHPsPQBlJ2Wi_3S4Xvtta3fHB9lXO",
+        "path": "/assets/img/acervo/setembro-2026/registro-3643.jpg"
+      },
+      {
+        "id": "1Pb_u2HqvPMWgBM0L93EdSQWsnyV-ZeR1",
+        "path": "/assets/img/acervo/setembro-2026/registro-9555.jpg"
+      },
+      {
+        "id": "15i5jm5C8UDyaByTXw0Stl17oPeUYojAD",
+        "path": "/assets/img/acervo/setembro-2026/registro-3571.jpg"
+      },
+      {
+        "id": "1E1-3xbLsRt3P2p30OqbpIQQvPzvK9JaT",
+        "path": "/assets/img/acervo/setembro-2026/registro-9351.jpg"
+      },
+      {
+        "id": "1_7jh0yZQWueowNxxufatYmncxvlGQvC2",
+        "path": "/assets/img/acervo/setembro-2026/registro-3460.jpg"
+      },
+      {
+        "id": "13xM2S4kBQHMQqP4DA1YygIqXBrpEutng",
+        "path": "/assets/img/acervo/setembro-2026/registro-3489.jpg"
+      },
+      {
+        "id": "1enzxVighB1ANkA83HmNSXZ3vMrRsu1nt",
+        "path": "/assets/img/acervo/setembro-2026/registro-3391.jpg"
+      },
+      {
+        "id": "1n4Fg1RrOgrmYxA5AkuoPj0ZsKrII12WG",
+        "path": "/assets/img/acervo/setembro-2026/registro-3406.jpg"
+      },
+      {
+        "id": "1veJEDoBYMgdPT4a2f64NItMVRs_i_7Pv",
+        "path": "/assets/img/acervo/setembro-2026/registro-3413.jpg"
+      },
+      {
+        "id": "1dIShKw1k_ECOQLDkjPWA5nx89ExSGgvM",
+        "path": "/assets/img/acervo/setembro-2026/registro-9368.jpg"
+      },
+      {
+        "id": "1_-XihsrqdVNXVlXt1kAoxnCvtDnyMEsD",
+        "path": "/assets/img/acervo/setembro-2026/registro-9516.jpg"
+      },
+      {
+        "id": "1bM2aFNhxo05AGJWxJLtya2fEP4ETebNm",
+        "path": "/assets/img/acervo/setembro-2026/registro-3606.jpg"
+      }
+    ]
+  },
+  {
+    "id": "acervo-audiovisual-setembro-2026",
+    "title": "Registros audiovisuais da 9ª Campanha Setembro Amarelo",
+    "type": "acervo cedido",
+    "source": "Vídeos fornecidos ao responsável pelo portal",
+    "verified": true,
+    "verificationStatus": "supplied_visual_samples",
+    "checkedAt": "2026-11-28",
+    "notes": "Conteúdo visual examinado por amostragem de quadros; reprodução depende das permissões originais do Drive. Não há transcrição integral nem atribuição de falas.",
+    "files": [
+      {
+        "id": "1euzRliCo6ZRZ6ZnwHI20zt3q5SqQAMnJ",
+        "url": "https://drive.google.com/file/d/1euzRliCo6ZRZ6ZnwHI20zt3q5SqQAMnJ/view"
+      },
+      {
+        "id": "1RsKquS0MROupkUvgf2IbvwJMW7loK05s",
+        "url": "https://drive.google.com/file/d/1RsKquS0MROupkUvgf2IbvwJMW7loK05s/view"
+      },
+      {
+        "id": "1xpSp0_BiJJVeW7W5l_A-2at8M2BWQbVP",
+        "url": "https://drive.google.com/file/d/1xpSp0_BiJJVeW7W5l_A-2at8M2BWQbVP/view"
+      }
+    ]
+  },
+  {
+    "id": "tv-alba-entrevista-2023",
+    "title": "ALBA Entrevista · Interiorização das universidades",
+    "type": "entrevista em vídeo",
+    "source": "TV ALBA · YouTube",
+    "originUrl": "https://www.youtube.com/watch?v=H3kdybSS-c4",
+    "publicationDate": "2023-07-03",
+    "verified": true,
+    "verificationStatus": "public_metadata_verified",
+    "checkedAt": "2026-11-28",
+    "notes": "Título e descrição da fonte identificam Antônio Mateus de Carvalho Soares como convidado."
   }
 ]

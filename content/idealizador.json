@@ -100,16 +100,17 @@
     }
   ],
   "portrait": {
-    "image": "/assets/img/idealizador/antonio-mateus-alas-2026.webp",
-    "imageAvif": "/assets/img/idealizador/antonio-mateus-alas-2026.avif",
+    "image": "/assets/img/idealizador/alba-entrevista-2025.webp",
+    "imageAvif": "/assets/img/idealizador/alba-entrevista-2025.avif",
     "width": 828,
-    "height": 828,
-    "alt": "Antônio Mateus de Carvalho Soares apresentando sua pesquisa, sentado diante de um notebook e de uma projeção, no ALAS 2026",
-    "sourceId": "ig-DbeSbxkEd6g",
-    "credit": "Antônio Mateus no ALAS 2026 · acervo @ams.dialogos, slide 11.",
+    "height": 1472,
+    "alt": "Antônio Mateus de Carvalho Soares em entrevista sobre interiorização das universidades, conforme identificação da TV ALBA",
+    "sourceId": "alba-entrevista-indexada",
+    "credit": "Antônio Mateus em entrevista à TV ALBA · imagem do registro audiovisual, recorte de apresentação.",
     "rightsStatus": "authorized_by_project_and_subject",
-    "sourceUrl": "https://www.instagram.com/p/DbeSbxkEd6g/",
-    "sourceSlide": 11
+    "sourceUrl": "https://www.instagram.com/p/DH1XwaBJlai/",
+    "sourceSlide": 1,
+    "displayCrop": "alba-interview"
   },
   "trajectory": [
     "Seu percurso aproxima o estudo da cidade, das sociabilidades e das desigualdades das questões vividas na escola. O mestrado em Arquitetura e Urbanismo, na USP, investigou a inserção de conjuntos habitacionais populares em Salvador; no doutorado em Ciências Sociais, na UFBA, o foco passou às relações entre violência escolar e ação pública.",
@@ -210,5 +211,107 @@
       "pages": "62–63",
       "sourceId": "portfolio-ams-2026"
     }
-  ]
+  ],
+  "eloArchive": {
+    "gallery": [
+      {
+        "image": "/assets/img/idealizador/antonio-mateus-alas-2026.webp",
+        "imageAvif": "/assets/img/idealizador/antonio-mateus-alas-2026.avif",
+        "width": 828,
+        "height": 828,
+        "alt": "Antônio Mateus de Carvalho Soares apresentando sua pesquisa, sentado diante de um notebook e de uma projeção, no ALAS 2026",
+        "sourceId": "ig-DbeSbxkEd6g",
+        "credit": "Antônio Mateus no ALAS 2026 · acervo @ams.dialogos, slide 11.",
+        "rightsStatus": "authorized_by_project_and_subject",
+        "sourceUrl": "https://www.instagram.com/p/DbeSbxkEd6g/",
+        "sourceSlide": 11,
+        "imageWidth": 828,
+        "imageHeight": 828,
+        "imageCredit": "Antônio Mateus no ALAS 2026 · acervo @ams.dialogos, slide 11."
+      },
+      {
+        "image": "/assets/img/acervo/setembro-2026/registro-3532.jpg",
+        "imageWidth": 2048,
+        "imageHeight": 1365,
+        "alt": "Mesa de debate vista de trás, diante do auditório cheio",
+        "imageCredit": "Debates e escuta coletiva · Acervo cedido ao portal, Setembro Amarelo 2026.",
+        "imageSourceId": "acervo-fotografico-setembro-2026",
+        "imageKind": "photo",
+        "sourceFileId": "1XpLViBhrVJd0YGg7J22go7xLr_KGsAY1"
+      },
+      {
+        "image": "/assets/img/acervo/setembro-2026/registro-3571.jpg",
+        "imageWidth": 2048,
+        "imageHeight": 1365,
+        "alt": "Participantes sorrindo e abraçados no auditório",
+        "imageCredit": "Acolhimento e convivência · Acervo cedido ao portal, Setembro Amarelo 2026.",
+        "imageSourceId": "acervo-fotografico-setembro-2026",
+        "imageKind": "photo",
+        "sourceFileId": "15i5jm5C8UDyaByTXw0Stl17oPeUYojAD"
+      },
+      {
+        "image": "/assets/img/acervo/setembro-2026/registro-9351.jpg",
+        "imageWidth": 2048,
+        "imageHeight": 1365,
+        "alt": "Grupo reunido durante uma entrega de homenagem",
+        "imageCredit": "Reconhecimento e homenagens · Acervo cedido ao portal, Setembro Amarelo 2026.",
+        "imageSourceId": "acervo-fotografico-setembro-2026",
+        "imageKind": "photo",
+        "sourceFileId": "1E1-3xbLsRt3P2p30OqbpIQQvPzvK9JaT"
+      }
+    ],
+    "videos": [
+      {
+        "provider": "youtube",
+        "videoId": "H3kdybSS-c4",
+        "title": "Interiorização das universidades",
+        "description": "Entrevista da TV ALBA com o sociólogo e urbanista Antônio Mateus de Carvalho Soares, publicada em 3 de julho de 2023.",
+        "url": "https://www.youtube.com/watch?v=H3kdybSS-c4",
+        "sourceId": "tv-alba-entrevista-2023",
+        "poster": {
+          "id": "alba-entrevista-indexada",
+          "scope": "idealizador",
+          "title": "Universidade pública e interiorização · ALBA Entrevista",
+          "vehicle": "ALBA Entrevista · registro indexado",
+          "year": "2025",
+          "description": "Em postagem de março de 2025, Antônio Mateus apresenta sua participação na ALBA Entrevista e destaca a relação entre interiorização da universidade pública, democratização do conhecimento e inclusão territorial. O link leva ao vídeo; a data indicada é a da publicação.",
+          "provider": "external",
+          "url": "https://www.instagram.com/reel/DH1XwaBJlai/",
+          "sourceId": "alba-entrevista-indexada",
+          "verificationStatus": "public_metadata_verified",
+          "date": "2025-03-30",
+          "kind": "Referência audiovisual",
+          "image": "/assets/img/idealizador/alba-entrevista-2025.webp",
+          "imageAvif": "/assets/img/idealizador/alba-entrevista-2025.avif",
+          "imageWidth": 828,
+          "imageHeight": 1472,
+          "alt": "Capa do registro audiovisual da entrevista à TV ALBA",
+          "imageCredit": "Capa do vídeo compartilhado por @ams.dialogos",
+          "imageSourceId": "alba-entrevista-indexada",
+          "imageKind": "video-cover",
+          "imageRightsStatus": "authorized_by_project_and_subject",
+          "imageSourceUrl": "https://www.instagram.com/p/DH1XwaBJlai/",
+          "imageSlide": 1
+        }
+      },
+      {
+        "provider": "drive",
+        "videoId": "1euzRliCo6ZRZ6ZnwHI20zt3q5SqQAMnJ",
+        "title": "Memórias do encontro",
+        "description": "Montagem audiovisual da campanha, com registros das homenagens, das apresentações e da participação coletiva.",
+        "url": "https://drive.google.com/file/d/1euzRliCo6ZRZ6ZnwHI20zt3q5SqQAMnJ/view",
+        "sourceId": "acervo-audiovisual-setembro-2026",
+        "poster": {
+          "image": "/assets/img/acervo/setembro-2026/registro-3532.jpg",
+          "imageWidth": 2048,
+          "imageHeight": 1365,
+          "alt": "Mesa de debate vista de trás, diante do auditório cheio",
+          "imageCredit": "Debates e escuta coletiva · Acervo cedido ao portal, Setembro Amarelo 2026.",
+          "imageSourceId": "acervo-fotografico-setembro-2026",
+          "imageKind": "photo",
+          "sourceFileId": "1XpLViBhrVJd0YGg7J22go7xLr_KGsAY1"
+        }
+      }
+    ]
+  }
 }

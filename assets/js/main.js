@@ -534,3 +534,22 @@
       .forEach((element) => observer.observe(element));
   }
 })();
+
+/* External video frames are loaded only after an explicit click. */
+document.addEventListener("click", function(event) {
+  const button = event.target.closest("[data-archive-video]");
+  if (!button) return;
+  const id = button.dataset.archiveVideo;
+  if (!/^[A-Za-z0-9_-]+$/.test(id)) return;
+  const provider = button.dataset.archiveProvider;
+  const src = provider === "drive" ? "https://drive.google.com/file/d/" + id + "/preview" : provider === "youtube" ? "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1" : "";
+  if (!src) return;
+  const frame = document.createElement("iframe");
+  frame.title = button.dataset.archiveTitle || "Vídeo do acervo";
+  frame.src = src;
+  frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  button.closest(".archive-video-frame").replaceChildren(frame);
+  frame.focus();
+});

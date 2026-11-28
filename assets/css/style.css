@@ -5887,3 +5887,26 @@ html, body { overflow-x: clip; }
   .home-featured-image { aspect-ratio: 3 / 4; }
   .home-featured-copy h3 { font-size: clamp(32px, 8vw, 44px); }
 }
+
+/* Acervo editorial: imagens locais, galeria responsiva e vídeo sob demanda. */
+.founder-portrait-interview picture,.home-founder-story .home-founder-photo.founder-portrait-interview picture{position:relative;overflow:hidden;display:block;width:100%;aspect-ratio:828/462;background:#ede7df}
+.founder-portrait-interview picture img,.home-founder-story .home-founder-photo.founder-portrait-interview picture img{position:absolute;width:100%;height:auto;max-width:none;top:-108.658%;left:0;aspect-ratio:auto;object-fit:initial}
+.archive-visual-grid,.archive-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);align-items:start}
+.archive-visual-grid figure{margin:0;min-width:0}
+.archive-visual-grid picture,.archive-video-cover picture{display:block;overflow:hidden;background:#e8e2da}
+.archive-visual-grid img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.archive-visual-grid figcaption{color:var(--muted);font-size:.875rem;margin-top:10px;line-height:1.5}
+.archive-visual-grid a,.action-gallery-grid figure>a{display:block}
+.archive-visual-grid a:focus-visible,.action-gallery-grid figure>a:focus-visible,.archive-video-play:focus-visible{outline:3px solid #c80d23;outline-offset:4px}
+.archive-video-card{min-width:0;border-top:1px solid #d9d3cc;padding-top:16px}
+.archive-video-card h3{margin:18px 0 8px}
+.archive-video-frame{position:relative;overflow:hidden;aspect-ratio:16/9;background:#191719}
+.archive-video-cover,.archive-video-cover picture,.archive-video-cover img{width:100%;height:100%}
+.archive-video-cover img{display:block;object-fit:cover}
+.archive-video-play{position:absolute;inset:0;margin:auto;border:0;background:rgba(15,12,14,.28);cursor:pointer;color:#fff;display:grid;place-items:center;width:100%;height:100%}
+.archive-video-play span{display:grid;place-items:center;background:#c80d23;border-radius:50%;width:66px;height:66px;font-size:24px;box-shadow:0 4px 18px #0005;transition:transform .2s}
+.archive-video-play:hover span{transform:scale(1.08)}
+.archive-video-frame iframe{display:block;width:100%;height:100%;border:0}
+.archive-video-card .source-note{margin-top:12px;font-size:.82rem}
+@media(max-width:640px){.archive-visual-grid,.archive-video-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.archive-video-play span{transition:none}}
