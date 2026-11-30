@@ -5929,3 +5929,45 @@ html, body { overflow-x: clip; }
 @media(max-width:850px){.founder-section-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.founder-section-links a{padding:10px;font-size:13px}.founder-topics{gap:7px}.founder-topics a{padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){.founder-section-links a{transition:none}}
+
+/* Trajetória: mantém o título editorial e dá hierarquia aos campos de atuação. */
+.home-founder-story .home-founder-title-fields {
+  display: block;
+  margin-top: .65em;
+  font-family: var(--sans);
+  font-size: .46em;
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.42;
+  color: var(--ink);
+}
+figure.archive-action-image { margin: 0; }
+
+/* Leitura em telas pequenas: separação de títulos, parágrafos e blocos. */
+@media (max-width: 760px) {
+  .home-founder-story .home-founder-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .home-founder-story .home-founder-narrative { min-width: 0; padding-block: 0 12px; }
+  .home-founder-story .home-founder-narrative h2 { line-height: 1.16; margin-bottom: 24px; }
+  .home-founder-story .home-founder-title-fields { font-size: clamp(19px, 4.8vw, 25px); line-height: 1.5; }
+  .home-founder-name { margin-bottom: 16px; }
+  .home-founder-fields { line-height: 1.8; }
+  .editorial-heading { margin-bottom: 24px; }
+  .editorial-deck { margin-top: 0; margin-bottom: 32px; }
+  .editorial-split { gap: 24px; }
+  .editorial-prose p + p { margin-top: 16px; }
+  .section-heading, .major-section-heading { row-gap: 16px; }
+  .section-heading > p, .major-section-heading h2 + p { margin-top: 10px; line-height: 1.6; }
+  .archive-action-copy, .publication-copy, .home-story-card-copy, .home-doc-entry > div { min-width: 0; overflow-wrap: break-word; }
+  :is(.archive-action-copy, .publication-copy, .home-story-card-copy, .home-featured-copy, .home-doc-entry, .partner-row, .record-text) h3 { line-height: 1.25; margin-bottom: 12px; }
+  :is(.archive-action-copy, .publication-copy, .record-text, .editorial-prose) p { line-height: 1.65; }
+  .related-links { row-gap: 14px; flex-wrap: wrap; }
+}
+@media (max-width: 540px) {
+  .home-story-card { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .home-story-card-image { aspect-ratio: 4 / 3; min-height: 0; }
+  .home-story-card-copy p { font-size: 15px; line-height: 1.65; }
+  .home-reading-document { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 22px; }
+  .home-reading-document-image { max-width: 230px; }
+  .home-reading-document p { font-size: 15px; line-height: 1.65; }
+  .home-manifesto-copy h2 br { display: initial; }
+}
