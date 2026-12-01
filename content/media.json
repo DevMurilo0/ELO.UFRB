@@ -1,5 +1,58 @@
 [
   {
+    "id": "jornal-da-manha-2016",
+    "scope": "idealizador",
+    "title": "Violência e segurança pública em Salvador",
+    "vehicle": "Jornal da Manhã · TV Bahia",
+    "year": "2016",
+    "description": "Participação de Antônio Mateus em uma conversa sobre o cenário de homicídios em Salvador e Região Metropolitana.",
+    "provider": "external",
+    "url": "https://globoplay.globo.com/v/4750195/",
+    "sourceId": "globoplay-4750195",
+    "thumbnail": {
+      "image": "/assets/img/idealizador/globoplay-4750195.webp",
+      "imageAvif": "/assets/img/idealizador/globoplay-4750195.avif",
+      "imageWidth": 1280,
+      "imageHeight": 720,
+      "alt": "Miniatura oficial da entrevista do Jornal da Manhã sobre homicídios em Salvador e região, disponível no Globoplay",
+      "sourceUrl": "https://s04.video.glbimg.com/x720/4750195.jpg",
+      "credit": "Miniatura oficial · Globoplay / TV Bahia"
+    }
+  },
+  {
+    "id": "alba-entrevista-2023",
+    "scope": "idealizador",
+    "title": "ALBA Entrevista · Interiorização das universidades",
+    "vehicle": "TV ALBA",
+    "year": "2023",
+    "description": "Entrevista com Antônio Mateus de Carvalho Soares sobre a interiorização das universidades públicas.",
+    "provider": "external",
+    "url": "https://www.youtube.com/watch?v=H3kdybSS-c4",
+    "sourceId": "tv-alba-entrevista-2023"
+  },
+  {
+    "id": "tv-ufrb-2022",
+    "scope": "idealizador",
+    "title": "Saúde Mental e Psicoeducação",
+    "vehicle": "TV UFRB",
+    "year": "2022",
+    "description": "Webconferência do ELO sobre saúde mental e psicoeducação, com registro no canal institucional.",
+    "provider": "external",
+    "url": "https://www.youtube.com/watch?v=e6O80rgJcUU",
+    "sourceId": "tvufrb-psicoeducacao-2022"
+  },
+  {
+    "id": "radio-ufrb-2026",
+    "scope": "idealizador",
+    "title": "Saúde mental e cuidado na UFRB FM",
+    "vehicle": "Rádio UFRB FM",
+    "year": "2026",
+    "description": "Entrevista da campanha com Antônio Mateus, Jaime Neto e Anamélia Rocha.",
+    "provider": "external",
+    "url": "https://www.instagram.com/p/DdWdA_WoIPH/",
+    "sourceId": "ig-DdWdA_WoIPH"
+  },
+  {
     "id": "in-existencia-2018",
     "scope": "idealizador",
     "title": "(In) Existência, Cultura, Suicídio",
@@ -37,26 +90,6 @@
       "imageHeight": 720,
       "alt": "Miniatura oficial do vídeo Conexão Sociedade · vídeo indicado pelo projeto",
       "sourceUrl": "https://i.ytimg.com/vi/N1BZwAJ1t8o/maxresdefault.jpg"
-    }
-  },
-  {
-    "id": "jornal-da-manha-2016",
-    "scope": "idealizador",
-    "title": "Violência e segurança pública em Salvador",
-    "vehicle": "Jornal da Manhã · TV Bahia",
-    "year": "2016",
-    "description": "Participação de Antônio Mateus em uma conversa sobre o cenário de homicídios em Salvador e Região Metropolitana.",
-    "provider": "external",
-    "url": "https://globoplay.globo.com/v/4750195/",
-    "sourceId": "globoplay-4750195",
-    "thumbnail": {
-      "image": "/assets/img/idealizador/globoplay-4750195.webp",
-      "imageAvif": "/assets/img/idealizador/globoplay-4750195.avif",
-      "imageWidth": 1280,
-      "imageHeight": 720,
-      "alt": "Miniatura oficial da entrevista do Jornal da Manhã sobre homicídios em Salvador e região, disponível no Globoplay",
-      "sourceUrl": "https://s04.video.glbimg.com/x720/4750195.jpg",
-      "credit": "Miniatura oficial · Globoplay / TV Bahia"
     }
   },
   {

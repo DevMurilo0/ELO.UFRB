@@ -5971,3 +5971,6 @@ figure.archive-action-image { margin: 0; }
   .home-reading-document p { font-size: 15px; line-height: 1.65; }
   .home-manifesto-copy h2 br { display: initial; }
 }
+
+/* Revisão de leitura da home em smartphones. */
+@media(max-width:760px){.home-manifesto-copy h2,.home-fieldnotes-header h2,.home-reading-header h2,.home-network h2,.home-ending h2{line-height:1.18;overflow-wrap:break-word;margin-bottom:20px}.home-manifesto-copy h2 br{display:initial}.home-fieldnotes-header>div,.home-reading-header>div,.home-network-copy{min-width:0}.home-fieldnotes-header p,.home-reading-header p,.home-network-copy>p{line-height:1.65;margin-bottom:20px}.home-opening .hero-brand{line-height:1.12}.home-opening .hero-fullname{line-height:1.5}.home-opening .hero-triad{row-gap:12px;flex-wrap:wrap}.home-network-item{gap:14px}.home-network-item strong{line-height:1.35;overflow-wrap:break-word}.home-network-item small{display:block;margin-top:6px;line-height:1.5}.home-reading-header{margin-bottom:28px}.home-doc-entry{min-width:0}.home-doc-entry h3{line-height:1.3}.home-doc-entry p{line-height:1.65}.home-founder-title-fields{overflow-wrap:break-word}.home-ending-links{row-gap:16px}.founder-media-channels{margin-top:32px;flex-wrap:wrap}}
