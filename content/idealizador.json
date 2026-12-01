@@ -79,12 +79,46 @@
       "meta": "Livro · EDUFRB · 2021",
       "credit": "Obra coletiva organizada por Luís Flávio Reis Godinho, Bruno José Rodrigues Durães, Dyane Brito Reis Santos e Antônio Mateus Soares",
       "sourceId": "edufrb-trilhando-2021"
+    },
+    {
+      "title": "Cidade: pólis, urbe, desigualdades, capitalismo, meio ambiente, urbanização",
+      "meta": "Livro · 2012",
+      "credit": "Registro bibliográfico · autoria ou organização indicada no currículo",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "title": "Sociologia & Sociedade – Tema, Teoria e Conceito",
+      "meta": "Livro · 2012",
+      "credit": "Registro bibliográfico · autoria ou organização indicada no currículo",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "title": "Desigualdades: centros antigos, exclusão urbana, redes sociais comunitárias, segregação socioespacial, urbanização da pobreza",
+      "meta": "Livro · 2012",
+      "credit": "Registro bibliográfico · autoria ou organização indicada no currículo",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "title": "Salvador: cidade africana, pobreza, espaços da cor, anticidade, carnaval",
+      "meta": "Livro · 2012",
+      "credit": "Registro bibliográfico · autoria ou organização indicada no currículo",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "title": "Identidade: nacionalismo, estereótipos, representação, miscigenação, cultura",
+      "meta": "Livro · 2011",
+      "credit": "Registro bibliográfico · autoria ou organização indicada no currículo",
+      "sourceId": "escavador-mateus"
     }
   ],
   "profiles": [
     {
       "label": "Currículo Lattes",
       "sourceId": "lattes-mateus"
+    },
+    {
+      "label": "Escavador · produção acadêmica",
+      "sourceId": "escavador-mateus"
     },
     {
       "label": "Docência na UFRB",

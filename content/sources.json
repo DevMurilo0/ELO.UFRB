@@ -1105,5 +1105,148 @@
     "verificationStatus": "public_metadata_verified",
     "checkedAt": "2026-11-28",
     "notes": "Título e descrição da fonte identificam Antônio Mateus de Carvalho Soares como convidado."
+  },
+  {
+    "id": "escavador-mateus",
+    "title": "Produção bibliográfica de Antônio Mateus de Carvalho Soares",
+    "type": "referência bibliográfica ou audiovisual",
+    "source": "Escavador · dados do Lattes de 04/08/2026",
+    "originUrl": "https://www.escavador.com/sobre/840291/antonio-mateus-de-carvalho-soares",
+    "verified": true,
+    "verificationStatus": "public_metadata_verified",
+    "checkedAt": "2026-11-30",
+    "notes": "Espelho público do currículo Lattes, não garante completude."
+  },
+  {
+    "id": "tv-ufrb-canal",
+    "title": "Canal oficial da TV UFRB",
+    "type": "referência bibliográfica ou audiovisual",
+    "source": "TV UFRB · YouTube",
+    "originUrl": "https://www.youtube.com/channel/UCEMAG-iecsm9cf69lo2dfEw",
+    "verified": true,
+    "verificationStatus": "public_metadata_verified",
+    "checkedAt": "2026-11-30",
+    "notes": "Canal oficial também indicado pela Supercom/UFRB."
+  },
+  {
+    "id": "ams-artigo-1",
+    "title": "CISO.UFRB in lives: em tempos de pandemia",
+    "type": "referência bibliográfica ou audiovisual",
+    "source": "Revista Extensão · UFRB",
+    "originUrl": "https://www3.ufrb.edu.br/index.php/revistaextensao/pt_BR/article/download/2373/1291/7364",
+    "verified": true,
+    "verificationStatus": "public_metadata_verified",
+    "checkedAt": "2026-11-30",
+    "notes": "Título e autoria conferidos na fonte indicada."
+  },
+  {
+    "id": "ams-artigo-3",
+    "title": "Violência escolar, juventude e segurança pública",
+    "type": "referência bibliográfica ou audiovisual",
+    "source": "Novos Olhares Sociais · UFRB",
+    "originUrl": "https://e2.institutopublix.com.br/images/acervo/violencia-escolar-juventude-e-seguranca-publica.pdf",
+    "verified": true,
+    "verificationStatus": "public_metadata_verified",
+    "checkedAt": "2026-11-30",
+    "notes": "Título e autoria conferidos na fonte indicada."
+  },
+  {
+    "id": "ams-artigo-4",
+    "title": "Identidade e sua dimensão interdisciplinar: o “eu”, o “nós”, o “outro” e o Brasil",
+    "type": "referência bibliográfica ou audiovisual",
+    "source": "Revista Trama Interdisciplinar · Mackenzie",
+    "originUrl": "https://editorarevistas.mackenzie.br/tint/article/view/7324",
+    "verified": true,
+    "verificationStatus": "public_metadata_verified",
+    "checkedAt": "2026-11-30",
+    "notes": "Título e autoria conferidos na fonte indicada."
+  },
+  {
+    "id": "ams-artigo-8",
+    "title": "A filosofia da violência e a deterioração da política",
+    "type": "referência bibliográfica ou audiovisual",
+    "source": "Sapere Aude · PUC Minas",
+    "originUrl": "https://periodicos.pucminas.br/SapereAude/article/view/P.2177-6342.2016v7n13p376/0",
+    "verified": true,
+    "verificationStatus": "public_metadata_verified",
+    "checkedAt": "2026-11-30",
+    "notes": "Título e autoria conferidos na fonte indicada."
+  },
+  {
+    "id": "ams-artigo-9",
+    "title": "Habitação popular em Salvador-BA no final do século XX: arquitetura e insustentabilidade social do projeto",
+    "type": "referência bibliográfica ou audiovisual",
+    "source": "Cadernos de Arquitetura e Urbanismo · PUC Minas",
+    "originUrl": "https://periodicos.pucminas.br/Arquiteturaeurbanismo/article/view/15704",
+    "verified": true,
+    "verificationStatus": "public_metadata_verified",
+    "checkedAt": "2026-11-30",
+    "notes": "Título e autoria conferidos na fonte indicada."
+  },
+  {
+    "id": "ams-artigo-13",
+    "title": "O acúmulo da violência e da criminalidade na sociedade brasileira e a corrosão dos direitos humanos",
+    "type": "referência bibliográfica ou audiovisual",
+    "source": "Revista Interdisciplinar de Direitos Humanos · UNESP",
+    "originUrl": "https://www3.faac.unesp.br/ridh/index.php/ridh/article/view/214",
+    "verified": true,
+    "verificationStatus": "public_metadata_verified",
+    "checkedAt": "2026-11-30",
+    "notes": "Título e autoria conferidos na fonte indicada."
+  },
+  {
+    "id": "ams-artigo-14",
+    "title": "Construção social da violência e a negação da civilidade",
+    "type": "referência bibliográfica ou audiovisual",
+    "source": "Latitude · UFAL",
+    "originUrl": "https://periodicos.ufal.br/latitude/article/view/1521",
+    "verified": true,
+    "verificationStatus": "public_metadata_verified",
+    "checkedAt": "2026-11-30",
+    "notes": "Título e autoria conferidos na fonte indicada."
+  },
+  {
+    "id": "ams-artigo-19",
+    "title": "Cidade revelada: pobreza urbana em Salvador-BA",
+    "type": "referência bibliográfica ou audiovisual",
+    "source": "Revista Geografias · UFMG",
+    "originUrl": "https://periodicos.ufmg.br/index.php/geografias/article/view/13265",
+    "verified": true,
+    "verificationStatus": "public_metadata_verified",
+    "checkedAt": "2026-11-30",
+    "notes": "Título e autoria conferidos na fonte indicada."
+  },
+  {
+    "id": "ams-artigo-21",
+    "title": "Educação, arte & criação: constituindo elementos para a cultura da paz",
+    "type": "referência bibliográfica ou audiovisual",
+    "source": "Travessias · UNIOESTE",
+    "originUrl": "https://e-revista.unioeste.br/index.php/travessias/pt_BR/article/view/3032",
+    "verified": true,
+    "verificationStatus": "public_metadata_verified",
+    "checkedAt": "2026-11-30",
+    "notes": "Título e autoria conferidos na fonte indicada."
+  },
+  {
+    "id": "ams-artigo-23",
+    "title": "Conjuntos habitacionais em Salvador-BA e a transitória inserção social",
+    "type": "referência bibliográfica ou audiovisual",
+    "source": "Risco · USP",
+    "originUrl": "https://revistas.usp.br/risco/article/view/44657",
+    "verified": true,
+    "verificationStatus": "public_metadata_verified",
+    "checkedAt": "2026-11-30",
+    "notes": "Título e autoria conferidos na fonte indicada."
+  },
+  {
+    "id": "ams-alas-resumo",
+    "title": "Violência, Juventudes e Escolas: Cidades do Território do Recôncavo da Bahia",
+    "type": "referência bibliográfica ou audiovisual",
+    "source": "ALAS 2026 · programação e resumos",
+    "originUrl": "https://www.alas2026.sinteseeventos.com.br/atividade/view?ID_ATIVIDADE=215",
+    "verified": true,
+    "verificationStatus": "public_metadata_verified",
+    "checkedAt": "2026-11-30",
+    "notes": "Título e autoria conferidos na fonte indicada."
   }
 ]
