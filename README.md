@@ -1,6 +1,6 @@
 # ELO INSTITUCIONAL
 
-**Site publicado:** https://elo-ufrb.eloprototipo.workers.dev/
+**Site publicado:** https://eloinstitucional.com.br/
 
 **Portfólio:** https://www.murilogabriel.com.br/#elo-institucional
 
