@@ -1,3 +1,4 @@
+import { enhanceSeo } from "./seo.mjs";
 import { editorialPages, actionDossier, documentedAction, archiveGallery } from "./editorial.mjs";
 import { calendarDay, partitionEvents, validDay } from "../assets/js/calendar.mjs";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -154,9 +155,9 @@ function page(path, title, description, body) {
       ? { url: origin + "/", logo: origin + "/assets/img/elo-original.jpeg" }
       : {}),
   };
-  return `<!doctype html>
+  return enhanceSeo(`<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#c80d23"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="ELO INSTITUCIONAL"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">${origin ? `<link rel="canonical" href="${origin}${path}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/img/elo-original.jpeg"><meta property="og:image:alt" content="Logomarca do projeto ELO INSTITUCIONAL">` : "<!-- Configure origin em content/site.json para gerar canonical, og:url e og:image absolutos. -->"}<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/public-sans-regular.woff2" as="font" type="font/woff2" crossorigin><script>try{if(sessionStorage.getItem("elo-transition")==="1")document.documentElement.classList.add("transition-arrival")}catch(e){}</script><link rel="stylesheet" href="/assets/css/style.css"><script src="/assets/js/main.js" defer></script><script type="module" src="/assets/js/agenda.mjs"></script><script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script></head>
-<body id="topo">${header(path)}<main id="conteudo">${body}</main>${footer()}<div class="page-transition" aria-hidden="true"><div class="transition-stripes"><i></i><i></i><i></i><i></i><i></i></div><div class="transition-signature">${mark}<strong>ELO INSTITUCIONAL</strong></div></div></body></html>`;
+<body id="topo">${header(path)}<main id="conteudo">${body}</main>${footer()}<div class="page-transition" aria-hidden="true"><div class="transition-stripes"><i></i><i></i><i></i><i></i><i></i></div><div class="transition-signature">${mark}<strong>ELO INSTITUCIONAL</strong></div></div></body></html>`, path, data);
 }
 
 const heroImage = {

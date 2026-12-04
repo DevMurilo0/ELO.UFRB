@@ -30,6 +30,30 @@ const routes = [
 const pages = new Map();
 for (const route of routes)
   pages.set(route, await readFile(join(root, route, "index.html"), "utf8"));
+// SEO invariants for all public routes.
+const seoTitles = new Set();
+const seoDescriptions = new Set();
+const seoOrigin = JSON.parse(await readFile(join(root,"content/site.json"),"utf8")).origin;
+if (seoOrigin) {
+  for (const [route,html] of pages) {
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    const description = html.match(/<meta name="description" content="([^"]+)">/)?.[1];
+    assert.ok(title && description, route+": metadata");
+    assert.ok(!seoTitles.has(title) && !seoDescriptions.has(description), route+": unique metadata");
+    seoTitles.add(title); seoDescriptions.add(description);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
+    assert.ok(graph.some(n=>n["@type"]==="WebSite" && n.url===seoOrigin+"/"));
+    assert.ok(graph.some(n=>n["@type"]==="Organization"));
+    assert.ok(html.includes('rel="canonical" href="'+seoOrigin+route+'"'));
+    assert.ok(html.includes('sizes="any"'));
+    if(route!=="/") assert.ok(graph.some(n=>n["@type"]==="BreadcrumbList"));
+    if(route==="/idealizador/") assert.ok(graph.some(n=>n["@type"]==="Person"));
+    if(route.startsWith("/acoes/") && route!=="/acoes/") assert.ok(graph.some(n=>n["@type"]==="Article"));
+    if(route==="/publicacoes/") assert.ok(graph.some(n=>n["@type"]==="ItemList"));
+  }
+  const notFound=await readFile(join(root,"404.html"),"utf8");
+  assert.ok(notFound.includes('name="robots" content="noindex"'));
+}
 const expectedNavigation = ["INÍCIO", "O ELO", "IDEALIZADOR", "AÇÕES", "AGENDAS", "PUBLICAÇÃO", "PARCEIRA", "CONTATO"];
 for (const [route, html] of pages) {
   const primary = html.match(/<nav id="primary-nav"[\s\S]*?<\/nav>/)?.[0] || "";
