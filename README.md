@@ -6,7 +6,7 @@
 
 Projeto de extensão com foco nas conexões entre universidade, comunidade e território. O portal reúne apresentação institucional, ações, agenda, publicações, idealizador, parcerias e contato.
 
-Portal institucional do ELO INSTITUCIONAL, em HTML, CSS e JavaScript. Sem frameworks, bibliotecas de runtime, rastreadores, cookies ou serviços de backend. Os arquivos originais em `esboço/` estão preservados.
+Portal institucional do ELO INSTITUCIONAL, em HTML, CSS e JavaScript. Sem frameworks, bibliotecas de runtime ou serviços de backend. A tag do Google (GTM-PXN6G2B9) está instalada para teste da integração de métricas; a política de privacidade e o consentimento ainda devem ser revisados antes do uso regular. Os arquivos originais em `esboço/` estão preservados.
 
 ## Abrir localmente
 
