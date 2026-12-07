@@ -365,6 +365,13 @@ for (const item of media.filter(item => item.previewVideoId)) {
   assert.ok(html.includes("https://i.ytimg.com/vi/"+item.previewVideoId+"/hqdefault.jpg"),"Miniatura do próprio vídeo");
   if (item.previewFallback) await access(join(root,item.previewFallback.image));
 }
+{
+  const featured = media.filter(item=>item.featured);
+  assert.deepEqual(featured.slice(0,2).map(item=>item.id),["jornal-da-manha-2016","youtube-conexao-sociedade-2023"]);
+  const section = pages.get("/idealizador/").split('id="midia"')[1].split("</section>")[0];
+  const firstTitles = [...section.matchAll(/<h3>([^<]+)<\/h3>/g)].map(match=>match[1]);
+  assert.deepEqual(firstTitles.slice(0,2),[featured[0].title,featured[1].title]);
+}
 assert.doesNotMatch(pages.get("/idealizador/"), /<iframe/, "Player não carregado antes da interação");
 console.log(
   `OK: ${pages.size} páginas; ${links} referências locais; headings, metadados, âncoras, JSON-LD e integridade editorial.`,

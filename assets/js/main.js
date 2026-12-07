@@ -152,7 +152,28 @@
     }
   });
 
-  for (const image of document.querySelectorAll(".video-remote-preview")) {
+  // Preserve vertical source art in a 16:9 frame without stretching or cropping it.
+  for (const picture of document.querySelectorAll(".founder-media .video-thumbnail picture")) {
+    const image = picture.querySelector("img");
+    if (!image || Number(image.getAttribute("width")) / Number(image.getAttribute("height")) >= 1.5) continue;
+    picture.classList.add("portrait-poster");
+    const source = image.getAttribute("src");
+    if (source && source.startsWith("/assets/")) picture.style.setProperty("--poster-background", 'url("' + source + '")');
+  }
+  const remotePreviews = [...document.querySelectorAll(".video-remote-preview")];
+  const upgradePreview = image => {
+    if (image.dataset.upgraded) return;
+    image.dataset.upgraded = "1";
+    const candidate = new Image();
+    candidate.onload = () => {
+      if (candidate.naturalWidth >= 640) {
+        image.src = candidate.src;
+        image.hidden = false;
+      }
+    };
+    candidate.src = image.src.replace(/hqdefault\.jpg$/, "maxresdefault.jpg");
+  };
+  for (const image of remotePreviews) {
     const checkPreview = () => {
       if (image.complete && image.naturalWidth <= 120) image.hidden = true;
     };
@@ -160,6 +181,16 @@
     image.addEventListener("load", checkPreview);
     checkPreview();
   }
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        upgradePreview(entry.target);
+        observer.unobserve(entry.target);
+      }
+    }, {rootMargin:"300px"});
+    remotePreviews.forEach(image => observer.observe(image));
+  } else remotePreviews.forEach(upgradePreview);
   const videoPlayers = [...document.querySelectorAll("[data-video]")];
   let videoConnectionsWarmed = false;
   const warmVideoConnections = () => {
