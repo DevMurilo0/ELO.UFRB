@@ -344,5 +344,172 @@
         }
       }
     ]
-  }
+  },
+  "mediaReferences": [
+    {
+      "year": "2018",
+      "title": "Segurança pública e bases comunitárias",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2018",
+      "title": "Espetacularização da criminalidade nas redes sociais",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2018",
+      "title": "Prevenção do suicídio",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2018",
+      "title": "Segurança pública na Bahia",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2018",
+      "title": "Assassinato de policiais na Bahia",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2018",
+      "title": "Setembro Amarelo e prevenção do suicídio",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2018",
+      "title": "Ciência, tecnologia e redução das desigualdades",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2018",
+      "title": "Desigualdades salariais entre brancos e negros",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2018",
+      "title": "Abandono de fontes e chafarizes em Salvador",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2018",
+      "title": "Justiça com as próprias mãos",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2017",
+      "title": "Carnaval e comportamento",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2016",
+      "title": "Crescimento da violência na Bahia",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2016",
+      "title": "Transformações do Carnaval da Bahia",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2016",
+      "title": "Adolescentes, violência e tráfico de drogas",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2016",
+      "title": "Assaltos a ônibus em Salvador",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2016",
+      "title": "Impunidade, violência e justiça pelas próprias mãos",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2016",
+      "title": "Violência e tráfico de drogas na Bahia",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2014",
+      "title": "Política, Copa do Mundo e manifestações sociais",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2014",
+      "title": "Sonambulismo social e Copa do Mundo",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2014",
+      "title": "Eleições e comportamento eleitoral",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2013",
+      "title": "Efeitos das manifestações sociais",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2013",
+      "title": "Resultados das manifestações sociais",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2013",
+      "title": "Homoafetividade e família",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2013",
+      "title": "Manifestações e segurança pública",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2013",
+      "title": "Efeitos políticos das manifestações",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2011",
+      "title": "Adolescência",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2009",
+      "title": "Violência nas festas de largo em Salvador",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2008",
+      "title": "Sistema carcerário brasileiro e baiano",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2008",
+      "title": "Grupos de extermínio e violência",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2008",
+      "title": "Impactos sociais do desemprego",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2008",
+      "title": "Violência e segurança pública",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2008",
+      "title": "Ser negro no Brasil e consciência negra",
+      "sourceId": "escavador-mateus"
+    },
+    {
+      "year": "2003",
+      "title": "Dinheiro: solução ou problema",
+      "sourceId": "escavador-mateus"
+    }
+  ]
 }
