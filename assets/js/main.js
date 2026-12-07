@@ -152,6 +152,14 @@
     }
   });
 
+  for (const image of document.querySelectorAll(".video-remote-preview")) {
+    const checkPreview = () => {
+      if (image.complete && image.naturalWidth <= 120) image.hidden = true;
+    };
+    image.addEventListener("error", () => { image.hidden = true; });
+    image.addEventListener("load", checkPreview);
+    checkPreview();
+  }
   const videoPlayers = [...document.querySelectorAll("[data-video]")];
   let videoConnectionsWarmed = false;
   const warmVideoConnections = () => {

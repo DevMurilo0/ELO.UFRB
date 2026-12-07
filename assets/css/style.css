@@ -5974,3 +5974,16 @@ figure.archive-action-image { margin: 0; }
 
 /* Revisão de leitura da home em smartphones. */
 @media(max-width:760px){.home-manifesto-copy h2,.home-fieldnotes-header h2,.home-reading-header h2,.home-network h2,.home-ending h2{line-height:1.18;overflow-wrap:break-word;margin-bottom:20px}.home-manifesto-copy h2 br{display:initial}.home-fieldnotes-header>div,.home-reading-header>div,.home-network-copy{min-width:0}.home-fieldnotes-header p,.home-reading-header p,.home-network-copy>p{line-height:1.65;margin-bottom:20px}.home-opening .hero-brand{line-height:1.12}.home-opening .hero-fullname{line-height:1.5}.home-opening .hero-triad{row-gap:12px;flex-wrap:wrap}.home-network-item{gap:14px}.home-network-item strong{line-height:1.35;overflow-wrap:break-word}.home-network-item small{display:block;margin-top:6px;line-height:1.5}.home-reading-header{margin-bottom:28px}.home-doc-entry{min-width:0}.home-doc-entry h3{line-height:1.3}.home-doc-entry p{line-height:1.65}.home-founder-title-fields{overflow-wrap:break-word}.home-ending-links{row-gap:16px}.founder-media-channels{margin-top:32px;flex-wrap:wrap}}
+
+/* Voz pública: miniaturas reais, com alternativa local do acervo. */
+.founder-media .video-preview-poster { background:#0d0d0c; }
+.founder-media .video-preview-poster > picture { position:absolute; inset:0; }
+.founder-media .video-preview-poster > .video-remote-preview { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; background:#0d0d0c; }
+.founder-media .video-preview-poster > .video-remote-preview[hidden] { display:none; }
+.founder-media .video-preview-fallback { position:absolute; inset:0; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-end; gap:7px; padding:18px; background:linear-gradient(145deg,#292725,#141413); color:#fff; overflow:hidden; }
+.founder-media .video-preview-fallback small { color:#ffb6bc; font-weight:700; }
+.founder-media .video-preview-fallback strong { font-size:clamp(15px,2vw,23px); max-width:85%; line-height:1.2; }
+.founder-media .video-preview-fallback span { font-size:12px; opacity:.7; }
+.founder-media .media-preview-player .video-play-icon { width:clamp(50px,8vw,78px); height:clamp(50px,8vw,78px); }
+.founder-media .media-preview-player:focus-visible { outline:3px solid #fff; outline-offset:5px; }
+@media (max-width:760px) { .founder-media .media-entry { gap:24px; } }

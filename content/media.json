@@ -28,7 +28,15 @@
     "description": "Entrevista com Antônio Mateus de Carvalho Soares sobre a interiorização das universidades públicas.",
     "provider": "external",
     "url": "https://www.youtube.com/watch?v=H3kdybSS-c4",
-    "sourceId": "tv-alba-entrevista-2023"
+    "sourceId": "tv-alba-entrevista-2023",
+    "previewVideoId": "H3kdybSS-c4",
+    "previewFallback": {
+      "image": "/assets/img/idealizador/alba-entrevista-2025.webp",
+      "imageAvif": "/assets/img/idealizador/alba-entrevista-2025.avif",
+      "imageWidth": 828,
+      "imageHeight": 1472,
+      "alt": "Capa do vídeo ALBA Entrevista com Antônio Mateus, identificado como convidado sobre interiorização da universidade"
+    }
   },
   {
     "id": "tv-ufrb-2022",
@@ -39,7 +47,15 @@
     "description": "Webconferência do ELO sobre saúde mental e psicoeducação, com registro no canal institucional.",
     "provider": "external",
     "url": "https://www.youtube.com/watch?v=e6O80rgJcUU",
-    "sourceId": "tvufrb-psicoeducacao-2022"
+    "sourceId": "tvufrb-psicoeducacao-2022",
+    "previewVideoId": "e6O80rgJcUU",
+    "previewFallback": {
+      "image": "/assets/img/acoes/saude-mental-psicoeducacao-2022.webp",
+      "imageAvif": "/assets/img/acoes/saude-mental-psicoeducacao-2022.avif",
+      "imageWidth": 1000,
+      "imageHeight": 1000,
+      "alt": "Arte oficial da webconferência Saúde Mental e Psicoeducação, realizada em 29 de setembro de 2022"
+    }
   },
   {
     "id": "radio-ufrb-2026",
@@ -50,7 +66,15 @@
     "description": "Entrevista da campanha com Antônio Mateus, Jaime Neto e Anamélia Rocha.",
     "provider": "external",
     "url": "https://www.instagram.com/p/DdWdA_WoIPH/",
-    "sourceId": "ig-DdWdA_WoIPH"
+    "sourceId": "ig-DdWdA_WoIPH",
+    "previewExternal": "record",
+    "previewFallback": {
+      "image": "/assets/img/acoes/entrevista-ufrb-fm-2026.webp",
+      "imageAvif": "/assets/img/acoes/entrevista-ufrb-fm-2026.avif",
+      "imageWidth": 1350,
+      "imageHeight": 1800,
+      "alt": "Quatro participantes reunidos no estúdio da UFRB FM durante os registros da entrevista sobre saúde mental"
+    }
   },
   {
     "id": "in-existencia-2018",
@@ -115,7 +139,8 @@
     "imageKind": "video-cover",
     "imageRightsStatus": "authorized_by_project_and_subject",
     "imageSourceUrl": "https://www.instagram.com/p/DH1XwaBJlai/",
-    "imageSlide": 1
+    "imageSlide": 1,
+    "previewExternal": "video"
   },
   {
     "id": "massa-2025",
@@ -143,7 +168,8 @@
     "sourceId": "ufrb-crise-2022",
     "verificationStatus": "institutional_verified",
     "sourceUrl": "https://www.ufrb.edu.br/portal1/component/chronoforms5/?chronoform=ver-evento&id=1630",
-    "kind": "Mediação anunciada"
+    "kind": "Mediação anunciada",
+    "previewVideoId": "3b8ZeYDZqz4"
   },
   {
     "id": "ufrb-conexoes-2021",

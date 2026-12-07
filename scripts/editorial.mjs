@@ -22,7 +22,21 @@ export function editorialPages({ data, esc, tag, link, externalLink, picture, in
   const portrait = { ...founder.portrait, imageWidth: founder.portrait.width, imageHeight: founder.portrait.height,
     alt: founder.portrait.alt || founder.name };
 
+  const videoPreview = item => {
+    const videoId = item.previewVideoId;
+    const fallback = item.previewFallback || (item.image ? item : null);
+    const fallbackVisual = fallback ? picture(fallback) : '<div class="video-preview-fallback"><small>'+esc(item.vehicle)+'</small><strong>'+esc(item.title)+'</strong><span>Registro audiovisual</span></div>';
+    const preview = '<div class="video-thumbnail video-preview-poster">'+fallbackVisual+(videoId?'<img class="video-remote-preview" src="https://i.ytimg.com/vi/'+esc(videoId)+'/hqdefault.jpg" alt="'+esc("Miniatura do vídeo: "+item.title)+'" width="480" height="360" loading="lazy" decoding="async">':"")+'</div>';
+    const videoUrl = videoId ? "https://www.youtube.com/watch?v="+encodeURIComponent(videoId) : item.url;
+    const isRecord = item.previewExternal === "record";
+    const label = videoId ? "Assistir no YouTube" : isRecord ? "Abrir registro no Instagram" : "Assistir no Instagram";
+    const player = videoId
+      ? '<div class="media-player media-preview-player" data-video="'+esc(videoId)+'" data-video-title="'+esc(item.title)+'">'+preview+'<button class="video-load" type="button" aria-label="'+esc("Reproduzir "+item.title)+'"><span class="video-play-icon" aria-hidden="true">▶</span></button></div>'
+      : '<a class="media-player media-outbound media-preview-player" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(label+" — "+item.title)+'">'+preview+'<span class="video-play-icon" aria-hidden="true">'+(isRecord?"↗":"▶")+'</span></a>';
+    return '<article class="media-entry">'+player+'<div class="media-copy"><p class="eyebrow">'+esc(item.vehicle)+' · '+esc(item.year)+'</p><h3>'+esc(item.title)+'</h3><p>'+esc(item.description)+'</p><div class="related-links">'+externalLink(videoUrl,label,videoId?"YouTube":"Instagram")+(item.sourceUrl&&item.sourceUrl!==videoUrl?externalLink(item.sourceUrl,"Consultar programação oficial"):"")+'</div></div></article>';
+  };
   const mediaItem = item => {
+    if (item.previewVideoId || item.previewExternal) return videoPreview(item);
     if (item.provider === "youtube" && item.videoId) {
       const videoUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(item.videoId)}`;
       return `<article class="media-entry"><div class="media-player" data-video="${esc(item.videoId)}" data-video-title="${esc(item.title)}"><div class="video-thumbnail">${picture(item.thumbnail)}</div><button class="video-load" type="button" aria-label="Reproduzir ${esc(item.title)}"><span class="video-play-icon" aria-hidden="true">▶</span></button></div><div class="media-copy"><p class="eyebrow">${esc(item.vehicle)} · ${esc(item.year)}</p><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><div class="related-links">${externalLink(videoUrl,"Assistir no YouTube","YouTube")}${!item.url.includes("youtube.com") ? externalLink(item.url,"Consultar a fonte original") : ""}</div></div></article>`;
@@ -35,7 +49,7 @@ export function editorialPages({ data, esc, tag, link, externalLink, picture, in
     return `<article class="media-reference">${visual}<p class="source-note">${esc(item.vehicle)} · ${esc(item.year)}</p><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p>${externalLink(item.url,label,item.url.includes("instagram.com") ? "Instagram" : item.provider === "youtube" ? "YouTube" : "external")}</article>`;
   };
 
-  const supplementalMediaItem = item => `<article class="media-reference"><p class="source-note">${esc(item.vehicle)} · ${esc(item.year)}</p><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p>${externalLink(item.url,item.url.includes("youtube.com")?"Abrir transmissão indicada":item.url.includes("ufrb.edu.br/portal1")?"Consultar programação oficial":"Ler na fonte original")}${item.sourceUrl!==item.url?externalLink(item.sourceUrl,"Consultar programação oficial"):""}</article>`;
+  const supplementalMediaItem = item => item.previewVideoId || item.previewExternal ? videoPreview(item) : `<article class="media-reference"><p class="source-note">${esc(item.vehicle)} · ${esc(item.year)}</p><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p>${externalLink(item.url,item.url.includes("youtube.com")?"Abrir transmissão indicada":item.url.includes("ufrb.edu.br/portal1")?"Consultar programação oficial":"Ler na fonte original")}${item.sourceUrl!==item.url?externalLink(item.sourceUrl,"Consultar programação oficial"):""}</article>`;
   const mediaReferences = founder.mediaReferences || [];
   const historicalMedia = mediaReferences.length ? `<details class="media-reference" style="margin-top:2rem"><summary><strong>Acervo histórico de entrevistas registradas no currículo (${mediaReferences.length})</strong></summary><p>Referências a programas de rádio e TV registradas no currículo público do professor, entre 2003 e 2018. Os títulos foram resumidos para facilitar a consulta. Gravações e emissoras individuais ainda não localizadas; alguns registros podem corresponder a participações já apresentadas acima.</p><ul>${mediaReferences.map(a=>`<li>${esc(a.year)} — ${esc(a.title)}</li>`).join("")}</ul>${sourceLink("escavador-mateus","Consultar currículo público")}</details>` : "";
   const portfolioSection = '<section class="section portfolio-section" id="portfolio-2026"><div class="container"><div class="editorial-heading"><p class="eyebrow">Acervo do idealizador</p><h2>Trajetória em imagens e registros</h2></div><p class="editorial-deck">Seleção contextualizada do Portfólio Ilustrado de Antônio Mateus Soares (2026). As referências dizem respeito à atuação profissional do pesquisador, não necessariamente a ações do ELO INSTITUCIONAL.</p><div class="portfolio-highlight-grid">' +

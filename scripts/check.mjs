@@ -358,6 +358,13 @@ for (const item of media.filter(item => item.provider === "youtube")) {
   assert.ok(html.includes(`data-video="${item.videoId}"`), "Player sob demanda renderizado");
   assert.ok(html.includes(item.thumbnail.image), "Miniatura local renderizada");
 }
+for (const item of media.filter(item => item.previewVideoId)) {
+  assert.match(item.previewVideoId,/^[A-Za-z0-9_-]{11}$/);
+  const html = pages.get("/idealizador/");
+  assert.ok(html.includes('data-video="'+item.previewVideoId+'"'),"Player da entrevista");
+  assert.ok(html.includes("https://i.ytimg.com/vi/"+item.previewVideoId+"/hqdefault.jpg"),"Miniatura do próprio vídeo");
+  if (item.previewFallback) await access(join(root,item.previewFallback.image));
+}
 assert.doesNotMatch(pages.get("/idealizador/"), /<iframe/, "Player não carregado antes da interação");
 console.log(
   `OK: ${pages.size} páginas; ${links} referências locais; headings, metadados, âncoras, JSON-LD e integridade editorial.`,
