@@ -1,19 +1,41 @@
-export function founderUi(founder,sourceList,formatDate) {
- const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const icon='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>';
- const catalog=founder.portfolioCatalog;
- const callout='<aside class="container founder-portfolio-callout"><div><p class="eyebrow">Acervo profissional · 2026</p><h2>Portfólio ilustrado</h2><p>Conferências, entrevistas, homenagens, formação docente e produção acadêmica — seleção e catálogo do material de '+e(catalog.pageCount)+' páginas.</p></div><a class="founder-portfolio-button" href="#portfolio-2026">Explorar portfólio <span aria-hidden="true">↘</span></a></aside>';
- const icons=['<path d="M12 3 21 7v6c0 4-5 7-9 9-4-2-9-5-9-9V7Z"/><path d="M8 12h8"/>','<path d="m2 8 10-5 10 5-10 5Zm5 3v6c3 3 7 3 10 0v-6M22 8v8"/>','<path d="M12 3v17M5 7h14M5 7l-3 7h6Zm14 0-3 7h6ZM7 21h10"/>'];
- const axes=founder.axes.map((a,i)=>'<article><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">'+icons[i]+'</svg><h3>'+e(a.title)+'</h3><p>'+e(a.text)+'</p><a href="#registros" data-research-topic="'+e(a.title)+'">Ver registros relacionados <span aria-hidden="true">↘</span></a></article>').join("");
- const research='<section class="section founder-research founder-research-refined" id="pesquisa"><div class="container"><div class="editorial-heading"><p class="eyebrow">Pesquisa e atuação</p><h2>Áreas de pesquisa</h2></div><p class="editorial-deck">Conheça os três eixos centrais de atuação do idealizador e explore os registros acadêmicos por tema.</p><div class="research-axes">'+axes+'</div></div></section>';
- const records=founder.activities.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(a=>{
-  const visual=a.image?'<figure><picture>'+(a.imageAvif?'<source srcset="'+e(a.imageAvif)+'" type="image/avif">':"")+'<img src="'+e(a.image)+'" alt="'+e(a.alt||"")+'" width="'+a.imageWidth+'" height="'+a.imageHeight+'" loading="lazy" decoding="async"></picture><figcaption>'+e(a.imageCredit||"Registro original")+'</figcaption></figure>':'<figure><img src="'+e(a.topicVisual.image)+'" alt="Ilustração do tema: '+e(a.title)+'" width="640" height="360" loading="lazy" decoding="async"><figcaption>'+e(a.topicVisual.credit)+'</figcaption></figure>';
-  const src=sourceList.find(s=>s.id===a.sourceId);
-  return '<article id="'+e(a.recordId)+'" data-research-record data-topics="'+e(a.topics.join("|"))+'">'+visual+'<div class="founder-record-copy"><div class="founder-record-meta"><time datetime="'+e(a.date)+'">'+e(formatDate(a.date))+'</time><span>'+e(a.dateLabel)+'</span></div><h4>'+e(a.title)+'</h4><p>'+e(a.description)+'</p>'+(src?.originUrl?'<a class="text-link" href="'+e(src.originUrl)+'" target="_blank" rel="noopener noreferrer">Consultar o registro original <span aria-hidden="true">↗</span></a>':"")+'</div></article>';
- }).join("");
- const recordsSection='<section class="section founder-record-section" id="registros"><div class="container founder-records"><div class="editorial-heading"><p class="eyebrow">Atuação documentada</p><h2>Registros de pesquisa e atuação</h2></div><div class="founder-search-controls"><label for="research-query">Pesquisar registros</label><div class="elo-search-field">'+icon+'<input id="research-query" type="search" placeholder="Pesquise por tema, ano ou atividade…"><button type="button" data-research-clear aria-label="Limpar pesquisa">Limpar</button></div><div class="founder-topic-filters" aria-label="Filtrar por eixo">'+["Todos","Violência","Educação","Direitos Humanos"].map((v,i)=>'<button type="button" data-research-filter="'+e(v)+'" aria-pressed="'+(i===0)+'">'+e(v)+'</button>').join("")+'</div><p class="founder-search-count" role="status" id="research-count">'+founder.activities.length+' registros</p></div><div class="founder-record-grid">'+records+'</div><p id="research-empty" hidden>Nenhum registro encontrado. Experimente outro termo ou limpe os filtros.</p></div></section>';
- const groupCards=catalog.groups.map((g,i)=>'<article class="portfolio-category" id="portfolio-'+e(g.id)+'" data-portfolio-record>'+(g.cover?'<figure><img src="'+e(g.cover)+'" alt="'+e(g.coverAlt||g.name)+' — registro do portfólio" loading="lazy" decoding="async"><figcaption>'+e(g.credit)+'</figcaption></figure>':'<div class="portfolio-category-mark" aria-hidden="true"><span>'+String(i+1).padStart(2,"0")+'</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="10" y="5" width="28" height="38" rx="2"/><path d="M16 15h16M16 23h16M16 31h10"/></svg></div>')+'<div class="portfolio-category-copy"><p class="eyebrow">Páginas '+e(g.pages)+'</p><h3>'+e(g.name)+'</h3><details><summary>'+g.records.length+' registros do portfólio</summary><ul>'+g.records.map(([page,title])=>'<li><span class="portfolio-page">p. '+page+'</span><span>'+e(title)+'</span></li>').join("")+'</ul></details></div></article>').join("");
- const highlights='<details class="portfolio-context"><summary>Contexto dos registros selecionados</summary>'+ (founder.portfolioHighlights||[]).map(item=>'<article><h4>'+e(item.title)+'</h4><p>'+e(item.text)+'</p><small>Portfólio · páginas '+e(item.pages)+'</small></article>').join("")+'</details>';
- const portfolio='<section class="section portfolio-section portfolio-catalog" id="portfolio-2026"><div class="container"><div class="editorial-heading"><p class="eyebrow">Acervo do idealizador · edição de 2026</p><h2>Portfólio ilustrado</h2></div><p class="editorial-deck">'+e(catalog.summary)+' Catálogo organizado a partir do documento fornecido, não uma atribuição de todas as atividades ao ELO.</p><div class="portfolio-statline"><span><strong>'+catalog.pageCount+'</strong> páginas do documento original</span><span><strong>'+catalog.groups.length+'</strong> categorias</span><span><strong>'+catalog.groups.reduce((n,g)=>n+g.records.length,0)+'</strong> registros catalogados</span></div><div class="founder-search-controls"><label for="portfolio-query">Pesquisar no portfólio</label><div class="elo-search-field">'+icon+'<input id="portfolio-query" type="search" placeholder="Ex.: TV Bahia, educação, homenagens…"></div><p id="portfolio-count" class="founder-search-count" role="status"></p></div><div class="portfolio-category-grid">'+groupCards+'</div><p id="portfolio-empty" hidden>Nenhum registro encontrado no portfólio.</p>'+highlights+'</div></section>';
- return {callout,research,recordsSection,portfolio};
+import { searchIcon } from "./search-index.mjs";
+
+export function founderUi(founder, sources, formatDate, esc, picture) {
+  const catalog = founder.portfolioCatalog;
+  const localSearch = `<form role="search" class="profile-search" aria-label="Pesquisa do idealizador">
+    <label for="profile-query">Pesquisar nesta trajetória</label>
+    <div class="profile-query-field">${searchIcon}<input id="profile-query" type="search" placeholder="Tema, obra ou atividade" autocomplete="off"></div>
+    <p data-search-message role="status"></p><div data-search-list></div></form>`;
+
+  const records = [...founder.activities].sort((a,b)=>b.date.localeCompare(a.date));
+  const axes = founder.axes.map(axis => `<article class="axis-row"><h3>${esc(axis.title)}</h3><div><p>${esc(axis.text)}</p>
+    ${records.filter(record=>record.topics.includes(axis.title)).map(record=>`<a href="#${esc(record.recordId)}">${esc(record.title)}</a>`).join("")}</div></article>`).join("");
+  const research = `<section id="pesquisa" class="section research-sheet"><div class="container research-spread">
+    <header><p class="eyebrow">Pesquisa e atuação</p><h2>Eixos de pesquisa</h2></header><div>${axes}</div></div></section>`;
+  const recordsSection = `<section id="registros" class="section"><div class="container"><h2>Registros de atuação</h2>
+    ${records.map(record => {
+      const source = sources.find(item=>item.id===record.sourceId);
+      return `<article class="activity-row" id="${esc(record.recordId)}"><header><time datetime="${esc(record.date)}">${esc(formatDate(record.date))}</time><small>${esc(record.dateLabel)}</small></header>
+      <div><h3>${esc(record.title)}</h3><p>${esc(record.description)}</p><a class="text-link" href="${esc(source.originUrl)}">Consultar o registro original ↗</a></div>
+      ${record.image ? `<figure><a href="${esc(record.image)}">${picture(record)}</a><figcaption>${esc(record.imageCredit)}</figcaption></figure>` : ""}</article>`;
+    }).join("")}</div></section>`;
+
+  const plates = catalog.selection.map(item => {
+    const group = catalog.groups.find(group=>group.id===item.group);
+    return `<figure class="folio-plate" id="portfolio-${esc(group.id)}"><a href="${esc(group.cover)}" aria-label="Ampliar imagem — ${esc(item.title)}"><img src="${esc(group.cover)}" alt="${esc(group.coverAlt)}" width="${item.width}" height="${item.height}" loading="lazy"></a>
+      <figcaption><small>Portfólio de 2026 · p. ${item.page}</small><h3>${esc(item.title)}</h3><p>${esc(item.caption)}</p></figcaption></figure>`;
+  }).join("");
+  const entries = catalog.groups.flatMap(group=>group.records).sort(([a],[b])=>a-b);
+  const first = entries[0];
+  const firstImage = "/assets/img/idealizador/portfolio/paginas/"+first[0]+".jpg";
+  const portfolio = `<section id="portfolio-2026" class="section folio"><div class="container">
+    <header class="folio-heading"><div><p class="eyebrow">Acervo de Antônio Mateus Soares · 2026</p><h2>Portfólio ilustrado</h2></div><p>Registros da trajetória profissional selecionados da edição de 2026. As legendas identificam a atividade e a página de origem.</p></header>
+    <div class="folio-spread">${plates}</div>
+    <div class="folio-reader"><div><h3>Folhear os registros</h3><label for="folio-select">Página do portfólio</label>
+    <select id="folio-select">${entries.map(([page,title])=>`<option value="${page}">${page} · ${esc(title)}</option>`).join("")}</select>
+    ${founder.portfolioHighlights.map(note=>`<p data-folio-pages="${note.recordPages.join(" ")}"${note.recordPages.includes(first[0]) ? "" : " hidden"}>${esc(note.text)}</p>`).join("")}
+    ${catalog.document ? `<a class="text-link" href="${esc(catalog.document)}">Consultar portfólio completo (PDF)</a>` : ""}</div>
+    <a id="folio-image" href="${firstImage}" aria-label="Ampliar página selecionada"><img width="1280" height="887" src="${firstImage}" alt="${esc(first[1])}" loading="lazy"></a></div></div></section>`;
+  const callout = '<a class="folio-shortcut" href="#portfolio-2026">Portfólio ilustrado · 2026 <span aria-hidden="true">↘</span></a>';
+  return {localSearch, callout, research, recordsSection, portfolio};
 }

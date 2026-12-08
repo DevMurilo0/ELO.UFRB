@@ -52,13 +52,6 @@
     "url": "https://www.youtube.com/watch?v=H3kdybSS-c4",
     "sourceId": "tv-alba-entrevista-2023",
     "previewVideoId": "H3kdybSS-c4",
-    "previewFallback": {
-      "image": "/assets/img/idealizador/alba-entrevista-2025.webp",
-      "imageAvif": "/assets/img/idealizador/alba-entrevista-2025.avif",
-      "imageWidth": 828,
-      "imageHeight": 1472,
-      "alt": "Capa do vídeo ALBA Entrevista com Antônio Mateus, identificado como convidado sobre interiorização da universidade"
-    },
     "featured": true
   },
   {
@@ -188,9 +181,10 @@
       "image": "https://cdn.atarde.com.br/img/Artigo-Destaque/1390000/720x850/da-promessa-ao-cativeiro-baianos-ainda-enfrentam-r0139677600202607280941-ScaleDownProportional.webp?fallback=https%3A%2F%2Fcdn.atarde.com.br%2Fimg%2FArtigo-Destaque%2F1390000%2Fda-promessa-ao-cativeiro-baianos-ainda-enfrentam-r0139677600202607280941.jpg%3Fxid%3D7156158&xid=7156158",
       "credit": "Imagem da reportagem original",
       "sourceUrl": "https://atarde.com.br/brasil/da-promessa-ao-cativeiro-baianos-ainda-enfrentam-rotina-de-trabalho-analogo-a-escravidao-1396776?_=amp",
-      "illustration": "/assets/img/idealizador/temas/atarde-trabalho-2026.svg",
       "illustrationLabel": "Direitos do trabalho",
-      "imageType": "article"
+      "imageType": "article",
+      "width": 720,
+      "height": 450
     }
   },
   {
@@ -215,9 +209,10 @@
       "image": "https://adm.aratuon.com.br/assets/0e5e89b4-2cb7-4200-bbcf-ace8bd80ec9d.jpeg?height=400&width=600",
       "credit": "Imagem da reportagem original",
       "sourceUrl": "https://aratuon.com.br/seguranca/o-que-e-o-trafico-de-luxo-como-funciona-esquema-e-conexao-com-rainha-do-privacy-/",
-      "illustration": "/assets/img/idealizador/temas/aratu-entrevista-2026.svg",
       "illustrationLabel": "Desigualdades e criminalidade",
-      "imageType": "article"
+      "imageType": "article",
+      "width": 600,
+      "height": 400
     }
   },
   {
@@ -237,7 +232,6 @@
       "name": "MASSA!",
       "topic": "Segurança e sociedade",
       "type": "press",
-      "illustration": "/assets/img/idealizador/temas/massa-2025.svg",
       "illustrationLabel": "Crime organizado e território"
     }
   },
@@ -259,7 +253,6 @@
       "name": "Bahia Notícias",
       "topic": "Política e sociedade",
       "type": "press",
-      "illustration": "/assets/img/idealizador/temas/bahianoticias-protestos-2013.svg",
       "illustrationLabel": "Manifestações sociais"
     }
   },
@@ -285,9 +278,10 @@
       "image": "https://i0.wp.com/jornalgrandebahia.com.br/wp-content/uploads/2019/09/Pesquisador-Antonio-Mateus-Soares-sociologo-do-Observatorio-Social-da-Juventude-da-UFRB-201909101.jpg?fit=2400%2C1600&quality=100&ssl=1",
       "credit": "Imagem da reportagem original",
       "sourceUrl": "https://jornalgrandebahia.com.br/2019/09/e-necessario-falar-sobre-o-suicidio-diz-sociologo-antonio-mateus-soares-pesquisador-do-observatorio-social-da-juventude-da-ufrb/",
-      "illustration": "/assets/img/idealizador/temas/jgb-saude-2019.svg",
       "illustrationLabel": "Diálogo e prevenção",
-      "imageType": "article"
+      "imageType": "article",
+      "width": 2400,
+      "height": 1600
     }
   },
   {
@@ -308,7 +302,6 @@
       "name": "Jornal Laboratório · UFBA",
       "topic": "Entrevista · Edição 2019.2",
       "type": "press",
-      "illustration": "/assets/img/idealizador/temas/ufba-jornal-2019.svg",
       "illustrationLabel": "Pobreza e segurança pública"
     }
   },
@@ -330,7 +323,6 @@
       "name": "O Paredão",
       "topic": "Entrevista escrita",
       "type": "press",
-      "illustration": "/assets/img/idealizador/temas/paredao-entrevista.svg",
       "illustrationLabel": "Educação e trajetória"
     }
   },
@@ -352,7 +344,6 @@
       "name": "TV UFRB",
       "topic": "Conexões 2021",
       "type": "university",
-      "illustration": "/assets/img/idealizador/temas/ufrb-conexoes-2021.svg",
       "illustrationLabel": "Universidade e cidade"
     }
   },
@@ -375,7 +366,6 @@
       "name": "TV UFRB",
       "topic": "Educação e políticas afirmativas",
       "type": "university",
-      "illustration": "/assets/img/idealizador/temas/ufrb-educacao-2021.svg",
       "illustrationLabel": "Educação e inclusão"
     }
   },
@@ -397,7 +387,6 @@
       "name": "TV UFRB",
       "topic": "Saúde mental e educação",
       "type": "university",
-      "illustration": "/assets/img/idealizador/temas/ufrb-rede-apoio-2021.svg",
       "illustrationLabel": "Rede de cuidado"
     }
   },
@@ -419,7 +408,6 @@
       "name": "TV UFRB",
       "topic": "Ciências Sociais",
       "type": "university",
-      "illustration": "/assets/img/idealizador/temas/ufrb-ppp-2021.svg",
       "illustrationLabel": "Projeto político-pedagógico"
     }
   },
@@ -442,12 +430,13 @@
       "name": "TV UFRB",
       "topic": "Setembro Amarelo",
       "type": "university",
-      "illustration": "/assets/img/idealizador/temas/ufrb-setembro-2021.svg",
       "illustrationLabel": "Setembro Amarelo",
       "image": "https://ufrb.edu.br/portal1/components/com_chronoforms5/chronoforms/uploads/evento/20210913103132_CARD_2_SETEMBRO_AMARELO.jpg",
       "credit": "Cartaz da programação oficial da UFRB",
       "sourceUrl": "https://www.ufrb.edu.br/portal1/component/chronoforms5/?chronoform=ver-evento&id=1507",
-      "imageType": "poster"
+      "imageType": "poster",
+      "width": 1242,
+      "height": 1280
     }
   },
   {
@@ -469,12 +458,13 @@
       "name": "UFRB · CISO Inter Cursos",
       "topic": "Entrevista e mediação",
       "type": "university",
-      "illustration": "/assets/img/idealizador/temas/ufrb-coronavirus-2020.svg",
       "illustrationLabel": "Coronavírus e prevenção",
       "image": "https://ufrb.edu.br/portal1/components/com_chronoforms5/chronoforms/uploads/evento/20200518084807_20200518004451_4-CARD_CISO_INTER_CURSO_MEDICINA_FERNANDO.jpg",
       "credit": "Cartaz da programação oficial da UFRB",
       "sourceUrl": "https://www.ufrb.edu.br/portal1/component/chronoforms5/?chronoform=ver-evento&id=952",
-      "imageType": "poster"
+      "imageType": "poster",
+      "width": 1080,
+      "height": 1080
     }
   },
   {
@@ -496,13 +486,14 @@
       "name": "Trincheiras de Ideias",
       "topic": "Debate universitário",
       "type": "university",
-      "illustration": "/assets/img/idealizador/temas/ufrb-trincheiras-2020.svg",
       "illustrationLabel": "Segurança pública e pandemia",
       "image": "https://ufrb.edu.br/portal1/components/com_chronoforms5/chronoforms/uploads/evento/20200824142308_94ee2f18-bfa4-49e3-8f8b-6653bbd8feed.jpeg",
       "credit": "Cartaz da programação oficial da UFRB",
       "sourceUrl": "https://www.ufrb.edu.br/portal1/component/chronoforms5/?chronoform=ver-evento&id=1103",
       "imageType": "poster",
-      "videoUrl": "https://www.youtube.com/watch?v=VeqWcvOaZS8"
+      "videoUrl": "https://www.youtube.com/watch?v=VeqWcvOaZS8",
+      "width": 735,
+      "height": 1040
     }
   }
 ]

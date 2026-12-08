@@ -1,4 +1,4 @@
-import { searchIndex } from "./search-index.mjs";
+import { enrichIndex, indexPage, searchIcon } from "./search-index.mjs";
 import { enhanceSeo } from "./seo.mjs";
 import { editorialPages, actionDossier, documentedAction, archiveGallery } from "./editorial.mjs";
 import { calendarDay, partitionEvents, validDay } from "../assets/js/calendar.mjs";
@@ -108,7 +108,9 @@ function header(path) {
     .map(([url, label], index) => `<li><a href="${url}"${path === url || (path.startsWith("/acoes/") && url === "/acoes/") || (path === "/conteudos/" && url === "/publicacoes/") ? ' aria-current="page"' : ""}><span class="menu-number">${String(index + 1).padStart(2, "0")}</span><span class="menu-item-label">${label}</span></a></li>`)
     .join("");
   return `<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <header class="site-header"><div class="institution-bar"><div class="container"><span>Universidade Federal do Recôncavo da Bahia</span><span>Ensino · Pesquisa · Extensão</span></div></div>
+  <header class="site-header"><div class="institution-bar"><div class="container"><span>Universidade Federal do Recôncavo da Bahia</span><span class="institution-mission">Ensino · Pesquisa · Extensão</span><form class="portal-query-form" role="search" aria-label="Pesquisa geral do portal" action="/busca/">
+    <input type="search" name="q" id="portal-query" aria-label="Pesquisar no site" placeholder="Pesquisar no site" required>
+    <button aria-label="Pesquisar no site">${searchIcon}</button></form></div></div>
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="ELO INSTITUCIONAL, início">${mark}<span>ELO <strong class="brand-second">INSTITUCIONAL</strong><small>Universidade em rede</small></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="menu-toggle-copy" aria-hidden="true"><span class="menu-label">MENU</span><span class="menu-close-label">FECHAR</span></span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
@@ -429,15 +431,23 @@ const pages = [
   ],
 ];
 await mkdir(join(root,"assets"), {recursive:true});
-await writeFile(join(root,"assets/search-index.json"), JSON.stringify(searchIndex(data))+"\n");
+const index = [];
 for (const [path, title, description, body] of pages) {
   const dir = join(root, path);
   await mkdir(dir, { recursive: true });
-  await writeFile(
-    join(dir, "index.html"),
-    page(path, title, description, body),
-  );
+  const indexed = indexPage(path, title, description, body, index);
+  await writeFile(join(dir, "index.html"), page(path, title, description, indexed));
 }
+enrichIndex(index,data);
+for (const group of data.idealizador.portfolioCatalog.groups) {
+  for (const [number,title] of group.records) {
+    index.push({title,category:"Portfólio",description:group.name+" · página "+number,href:"/idealizador/#folio-"+number});
+  }
+}
+await writeFile(join(root,"assets/search-index.json"), JSON.stringify(index)+"\n");
+await mkdir(join(root,"busca"), {recursive:true});
+await writeFile(join(root,"busca/index.html"),page("/busca/","Pesquisa no portal | ELO INSTITUCIONAL","Resultados da pesquisa em todo o portal ELO.",
+  '<section class="section"><div class="container search-page"><p class="eyebrow">Pesquisa geral</p><h1>Resultados da pesquisa</h1><p role="status" data-search-message></p><div data-search-list></div></div></section>'));
 await writeFile(
   join(root, "404.html"),
   page(

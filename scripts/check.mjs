@@ -105,7 +105,8 @@ for (const [route, html] of pages) {
   const json = html.match(
     /<script type="application\/ld\+json">(.*?)<\/script>/s,
   )[1];
-  assert.equal(JSON.parse(json).name, "ELO INSTITUCIONAL");
+  const schema = JSON.parse(json);
+  assert.equal((schema["@graph"]?.find(node => node["@type"] === "Organization") || schema).name, "ELO INSTITUCIONAL");
   for (const [, attr, value] of html.matchAll(/\b(href|src)="([^"]+)"/g)) {
     if (!value.startsWith("/") && !value.startsWith("#")) continue;
     const [path, fragment] = decodeURI(value).split("#");
@@ -135,7 +136,7 @@ assert.match(pages.get("/"), /id="trajetoria-idealizador"/, "Home apresenta idea
 assert.match(pages.get("/acoes/"), /class="actions-spotlight-layout"/, "Ações tem destaques distintos da campanha");
 const actionHighlight = pages.get("/acoes/").split('<section class="section action-feature"')[1]?.split('<section class="section actions-intro"')[0] || "";
 assert.doesNotMatch(actionHighlight, /9ª Campanha Setembro Amarelo/, "Campanha não se repete no destaque de Ações");
-assert.match(pages.get("/acoes/"), /<h2>Outras ações no acervo<\/h2>/, "Arquivo separa o restante do acervo");
+assert.match(pages.get("/acoes/"), /<h2\b[^>]*>Outras ações no acervo<\/h2>/, "Arquivo separa o restante do acervo");
 assert.match(
   pages.get("/"),
   /<h2 id="movement-title">O conhecimento/,
@@ -237,7 +238,7 @@ assert.match(
 );
 assert.doesNotMatch(
   pages.get("/"),
-  /9ª Campanha Setembro Amarelo|setembro-amarelo-2026/i,
+  /9ª Campanha Setembro Amarelo|href="\/acoes\/setembro-amarelo-2026/i,
   "Campanha Setembro Amarelo não aparece mais na home",
 );
 assert.match(
@@ -311,7 +312,7 @@ for (const action of actions.filter(item=>item.detailTemplate === "record")) {
   for (const section of action.sections) assert.ok(pages.get(action.url).includes(section.text));
 }
 for (const item of founder.activities || []) assert.ok(pages.get("/idealizador/").includes(item.title), `Registro de atuação visível: ${item.title}`);
-for (const item of archive) assert.ok(pages.get("/publicacoes/").includes(item.title), `Publicação gerada: ${item.id}`);
+for (const item of archive) assert.ok(pages.get("/publicacoes/").includes(item.title.replaceAll("&","&amp;")), `Publicação gerada: ${item.id}`);
 // As mídias autorizadas precisam ser arquivos reais, íntegros e efetivamente renderizados.
 const imageAssets = JSON.parse(await readFile(join(root,"content/image-assets.json"),"utf8"));
 const assetByPath = new Map(imageAssets.map(asset => [asset.image, asset]));
@@ -369,7 +370,7 @@ for (const item of media.filter(item => item.previewVideoId)) {
   const featured = media.filter(item=>item.featured);
   assert.deepEqual(featured.slice(0,2).map(item=>item.id),["jornal-da-manha-2016","youtube-conexao-sociedade-2023"]);
   const section = pages.get("/idealizador/").split('id="midia"')[1].split("</section>")[0];
-  const firstTitles = [...section.matchAll(/<h3>([^<]+)<\/h3>/g)].map(match=>match[1]);
+  const firstTitles = [...section.matchAll(/<h3\b[^>]*>([^<]+)<\/h3>/g)].map(match=>match[1]);
   assert.deepEqual(firstTitles.slice(0,2),[featured[0].title,featured[1].title]);
 }
 assert.doesNotMatch(pages.get("/idealizador/"), /<iframe/, "Player não carregado antes da interação");
@@ -400,33 +401,17 @@ assert.equal(media.filter(item => item.previewCrop === "alba-frame").length, 1);
 assert.equal(media.find(item => item.previewCrop === "alba-frame").id, "alba-entrevista-indexada");
 assert.equal((pages.get("/idealizador/").match(/video-preview-alba-frame/g) || []).length, 1);
 
-// All supplementary media have a clickable cover; none are presented as videos.
-{
-  const section = pages.get("/idealizador/").split('id="midia"')[1].split("</section>")[0];
-  const supplementary = media.filter(item => !item.featured);
-  assert.ok(supplementary.every(item => item.editorialCover));
-  assert.equal((section.match(/class="media-entry media-editorial-entry"/g)||[]).length,supplementary.length);
-  assert.equal((section.match(/class="media-editorial-thumb /g)||[]).length,supplementary.length);
+for (const html of pages.values()) assert.match(html, /placeholder="Pesquisar no site"/);
+const profile = pages.get("/idealizador/");
+assert.match(profile, /id="profile-query"/);
+assert.match(profile, /id="folio-select"/);
+for (const item of media.filter(item=>!item.featured)) {
+  assert.ok(profile.includes(item.title));
+  assert.ok(profile.includes(item.url.replaceAll("&","&amp;")));
 }
-
-
-{
- const supplementary = media.filter(item=>!item.featured);
- const illustrationPaths = supplementary.map(item=>item.editorialCover.illustration);
- assert.equal(new Set(illustrationPaths).size,supplementary.length,"Miniaturas temáticas únicas");
- const originalPaths = supplementary.map(item=>item.editorialCover.image).filter(Boolean);
- assert.equal(new Set(originalPaths).size,originalPaths.length,"Imagens originais sem repetição");
- for(const item of supplementary) {
-   assert.ok(!item.editorialCover.archivePhoto,"Sem fotos de eventos não relacionados");
-   await access(join(root,item.editorialCover.illustration));
- }
- const section = pages.get("/idealizador/").split('id="midia"')[1].split("</section>")[0];
- assert.equal((section.match(/class="media-editorial-illustration"/g)||[]).length,supplementary.length);
- assert.doesNotMatch(section,/class="media-editorial-archive"/);
+for (const group of founder.portfolioCatalog.groups) {
+  for (const [page] of group.records) await access(join(root,"assets/img/idealizador/portfolio/paginas",page+".jpg"));
 }
-
-assert.match(pages.get("/idealizador/"), /id="research-query"/);
-assert.match(pages.get("/idealizador/"), /id="portfolio-query"/);
 assert.match(pages.get("/idealizador/"), /id="registros"/);
 const siteSearchIndex=JSON.parse(await readFile(join(root,"assets/search-index.json"),"utf8"));
 assert.ok(siteSearchIndex.length>50);
@@ -438,3 +423,13 @@ assert.ok(siteSearchIndex.some(x=>x.category==="Portfólio"&&x.title.includes("T
  for(const cover of covers){await access(join(root,cover));assert.ok(pages.get("/idealizador/").includes(cover));}
  assert.equal(founder.portfolioCatalog.groups.reduce((n,g)=>n+g.records.length,0),53);
 }
+
+for (const entry of siteSearchIndex) {
+  const [path, id] = entry.href.split("#");
+  const html = pages.get(path);
+  assert.ok(html, entry.href);
+  if (id?.startsWith("folio-")) assert.ok(html.includes('<option value="'+id.slice(6)+'">'), entry.href);
+  else if (id) assert.ok(html.includes('id="'+id+'"'), entry.href);
+}
+const profileImages = [...profile.split("<main")[1].split("</main>")[0].matchAll(/<img\b[^>]*? src="([^"]+)"/g)].map(match=>match[1]);
+assert.equal(new Set(profileImages).size,profileImages.length,"Imagens únicas na página Idealizador");
