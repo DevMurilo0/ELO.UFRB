@@ -429,7 +429,7 @@ for (const entry of siteSearchIndex) {
   const [path, id] = entry.href.split("#");
   const html = pages.get(path);
   assert.ok(html, entry.href);
-  if (id?.startsWith("folio-")) assert.ok(html.includes('<option value="'+id.slice(6)+'">'), entry.href);
+  if (id?.startsWith("folio-")) assert.ok(html.includes('<option value="'+id.slice(6)+'"'), entry.href);
   else if (id) assert.ok(html.includes('id="'+id+'"'), entry.href);
 }
 const profileImages = [...profile.split("<main")[1].split("</main>")[0].matchAll(/<img\b[^>]*? src="([^"]+)"/g)].map(match=>match[1]);
