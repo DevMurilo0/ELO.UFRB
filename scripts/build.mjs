@@ -1,3 +1,4 @@
+import { searchIndex } from "./search-index.mjs";
 import { enhanceSeo } from "./seo.mjs";
 import { editorialPages, actionDossier, documentedAction, archiveGallery } from "./editorial.mjs";
 import { calendarDay, partitionEvents, validDay } from "../assets/js/calendar.mjs";
@@ -427,6 +428,8 @@ const pages = [
     contents,
   ],
 ];
+await mkdir(join(root,"assets"), {recursive:true});
+await writeFile(join(root,"assets/search-index.json"), JSON.stringify(searchIndex(data))+"\n");
 for (const [path, title, description, body] of pages) {
   const dir = join(root, path);
   await mkdir(dir, { recursive: true });

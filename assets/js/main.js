@@ -601,3 +601,6 @@ document.addEventListener("click", function(event) {
   button.closest(".archive-video-frame").replaceChildren(frame);
   frame.focus();
 });
+
+// Busca global e filtros do perfil, carregados sem dependência externa.
+import("/assets/js/site-search.mjs").catch(error => console.warn("Busca indisponível", error));

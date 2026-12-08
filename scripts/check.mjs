@@ -424,3 +424,10 @@ assert.equal((pages.get("/idealizador/").match(/video-preview-alba-frame/g) || [
  assert.equal((section.match(/class="media-editorial-illustration"/g)||[]).length,supplementary.length);
  assert.doesNotMatch(section,/class="media-editorial-archive"/);
 }
+
+assert.match(pages.get("/idealizador/"), /id="research-query"/);
+assert.match(pages.get("/idealizador/"), /id="portfolio-query"/);
+assert.match(pages.get("/idealizador/"), /id="registros"/);
+const siteSearchIndex=JSON.parse(await readFile(join(root,"assets/search-index.json"),"utf8"));
+assert.ok(siteSearchIndex.length>50);
+assert.ok(siteSearchIndex.some(x=>x.category==="Portfólio"&&x.title.includes("TV Bahia")));

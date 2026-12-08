@@ -164,7 +164,12 @@
       "imageKind": "photo",
       "imageRightsStatus": "authorized_by_project_and_subject",
       "imageSourceUrl": "https://www.instagram.com/p/DbeSbxkEd6g/",
-      "imageSlide": 1
+      "imageSlide": 1,
+      "topics": [
+        "Violência",
+        "Direitos Humanos"
+      ],
+      "recordId": "registro-ig-dbesbxked6g"
     },
     {
       "title": "Coordenação do GT 02 no X JUBRA",
@@ -182,21 +187,44 @@
       "imageKind": "photo",
       "imageRightsStatus": "authorized_by_project_and_subject",
       "imageSourceUrl": "https://www.instagram.com/p/DcT2X79RBor/",
-      "imageSlide": 1
+      "imageSlide": 1,
+      "topics": [
+        "Educação",
+        "Direitos Humanos"
+      ],
+      "recordId": "registro-ig-dct2x79rbor"
     },
     {
       "title": "Florestan Fernandes e os dilemas do capitalismo periférico",
       "date": "2025-05-20",
       "dateLabel": "Atividade realizada",
       "description": "A cobertura de Ciências Sociais da UFRB confirma a presença de Antônio Mateus na mesa-redonda de 20 de maio de 2025, na Fundação Hansen Bahia, em Cachoeira. A realização é atribuída ao PPGCS e à Licenciatura em Ciências Sociais. A fonte o identifica como coordenador do curso naquele contexto histórico.",
-      "sourceId": "ig-DJ6m6vutBnO"
+      "sourceId": "ig-DJ6m6vutBnO",
+      "topics": [
+        "Direitos Humanos",
+        "Violência"
+      ],
+      "recordId": "registro-ig-dj6m6vutbno",
+      "topicVisual": {
+        "image": "/assets/img/idealizador/temas/florestan-capitalismo.svg",
+        "credit": "Ilustração temática sobre a discussão de Florestan Fernandes; não é fotografia da mesa-redonda."
+      }
     },
     {
       "title": "Políticas de juventude no Recôncavo",
       "date": "2025-06-14",
       "dateLabel": "Atividade realizada",
       "description": "Registro da reunião administrativa do CEJUVE e da coordenação estadual de juventude, realizada em 14 de junho de 2025, na Fundação Hansen Bahia. A publicação vincula a abertura da reunião ao compromisso da UFRB, do Observatório Social da Juventude e da Licenciatura em Ciências Sociais com acolhimento da diversidade e políticas de juventude.",
-      "sourceId": "ig-DLAZZJnRuCm"
+      "sourceId": "ig-DLAZZJnRuCm",
+      "topics": [
+        "Educação",
+        "Direitos Humanos"
+      ],
+      "recordId": "registro-ig-dlazzjnrucm",
+      "topicVisual": {
+        "image": "/assets/img/idealizador/temas/politicas-juventude.svg",
+        "credit": "Ilustração temática de participação juvenil e políticas públicas; não é fotografia da reunião."
+      }
     }
   ],
   "portfolioHighlights": [
@@ -511,5 +539,270 @@
       "title": "Dinheiro: solução ou problema",
       "sourceId": "escavador-mateus"
     }
-  ]
+  ],
+  "portfolioCatalog": {
+    "title": "Portfólio Ilustrado · 2026",
+    "pageCount": 65,
+    "summary": "Educador, palestrante e conferencista. O material apresenta registros de atuação acadêmica, formação profissional, entrevistas, reconhecimento público e pesquisas.",
+    "groups": [
+      {
+        "id": "conferencias",
+        "name": "Conferências magnas e formação docente",
+        "pages": "5–6, 36–39",
+        "cover": "/assets/img/idealizador/portfolio/educacao-uneb.webp",
+        "credit": "Fotografia original do portfólio · página 6.",
+        "records": [
+          [
+            5,
+            "Conferência de abertura do ano letivo no ISBA — Projeto de vida"
+          ],
+          [
+            6,
+            "Conferência de abertura — pesquisa, ensino e extensão · UNEB"
+          ],
+          [
+            36,
+            "Formação de professores da rede pública de Porto Seguro"
+          ],
+          [
+            37,
+            "Formação de professores de Serra Preta"
+          ],
+          [
+            38,
+            "Educação básica na Bahia"
+          ],
+          [
+            39,
+            "Educação como direito social · UNEB"
+          ]
+        ]
+      },
+      {
+        "id": "imprensa",
+        "name": "Entrevistas e presença na televisão",
+        "pages": "8–21, 64",
+        "records": [
+          [
+            8,
+            "Violência e cultura da paz · TV Bahia"
+          ],
+          [
+            9,
+            "Papel do Estado e da justiça no Brasil · TV Bahia"
+          ],
+          [
+            10,
+            "Segurança pública na Bahia · TV Record"
+          ],
+          [
+            11,
+            "Segurança pública e morte de policial · TV Bahia"
+          ],
+          [
+            12,
+            "Cultura da criminalidade e contracultura · TV Bahia"
+          ],
+          [
+            13,
+            "Efeitos da evasão escolar · TV Bahia"
+          ],
+          [
+            14,
+            "Educação e juventude · BATV"
+          ],
+          [
+            15,
+            "Discriminação racial na escola · TV Record"
+          ],
+          [
+            16,
+            "Violência no estado da Bahia · TV Aratu"
+          ],
+          [
+            17,
+            "Violência no Carnaval de Salvador · TV ALBA"
+          ],
+          [
+            18,
+            "Bullying na escola · TV Record"
+          ],
+          [
+            19,
+            "Violência em municípios de pequeno porte · TV ALBA"
+          ],
+          [
+            20,
+            "Saúde mental e autocuidado · TV Câmara Camaçari"
+          ],
+          [
+            21,
+            "Universidades públicas federais · TV ALBA"
+          ],
+          [
+            64,
+            "Entrevista ao Correio da Bahia"
+          ]
+        ]
+      },
+      {
+        "id": "reconhecimento",
+        "name": "Reconhecimentos e homenagens",
+        "pages": "24–28",
+        "cover": "/assets/img/idealizador/portfolio/cidadao-cachoeirano.webp",
+        "credit": "Fotografia original do portfólio · página 24.",
+        "records": [
+          [
+            24,
+            "Título de Cidadão Cachoeirano"
+          ],
+          [
+            25,
+            "Medalha Monte Negro · Camaçari"
+          ],
+          [
+            26,
+            "Medalha de reconhecimento público · Academia de Letras de Minas Gerais"
+          ],
+          [
+            27,
+            "Homenagem da Escola Municipal João Paulo I · Serra Preta"
+          ],
+          [
+            28,
+            "Homenagem pelo serviço prestado ao ISBA"
+          ]
+        ]
+      },
+      {
+        "id": "direito",
+        "name": "Direito, segurança pública e cultura da paz",
+        "pages": "22, 30–34, 48–52",
+        "records": [
+          [
+            22,
+            "Pesquisa sobre violência em Mata de São João"
+          ],
+          [
+            30,
+            "Congresso Nacional de Direito · Porto Seguro"
+          ],
+          [
+            31,
+            "Ordem dos Advogados do Brasil · Valença"
+          ],
+          [
+            32,
+            "Comunidade acadêmica · UNEB Valença"
+          ],
+          [
+            33,
+            "Formação de oficiais de segurança pública"
+          ],
+          [
+            34,
+            "Academia de Polícia da Bahia"
+          ],
+          [
+            48,
+            "Seminário Cultura da Paz · Câmara de Porto Seguro"
+          ],
+          [
+            49,
+            "Seminário Cultura da Paz · registros complementares"
+          ],
+          [
+            50,
+            "Palestra em colégio público da Bahia"
+          ],
+          [
+            51,
+            "Segurança pública · Teatro de Camaçari"
+          ],
+          [
+            52,
+            "Ações contra o feminicídio · Teatro Eva Herz"
+          ]
+        ]
+      },
+      {
+        "id": "saude",
+        "name": "Saúde mental, autocuidado e acolhimento",
+        "pages": "41–46, 63",
+        "records": [
+          [
+            41,
+            "Palestra para a sociedade civil · Mata de São João"
+          ],
+          [
+            42,
+            "Saúde mental, autocuidado e acolhimento · UFRB"
+          ],
+          [
+            43,
+            "Educação e saúde mental · UNEB"
+          ],
+          [
+            44,
+            "Saúde mental e acolhimento · Câmara de Cachoeira"
+          ],
+          [
+            45,
+            "Saúde mental e rede de apoio · Câmara de Camaçari"
+          ],
+          [
+            46,
+            "Saúde mental no trabalho · formação técnica Petrobras"
+          ],
+          [
+            63,
+            "Seminário sobre assédio moral · UFRB"
+          ]
+        ]
+      },
+      {
+        "id": "publicacoes",
+        "name": "Publicações e coordenação de pesquisas",
+        "pages": "54–61, 65",
+        "records": [
+          [
+            54,
+            "Livros publicados e divulgação do lançamento na Rede Record"
+          ],
+          [
+            55,
+            "Livros publicados"
+          ],
+          [
+            56,
+            "Lançamentos apresentados para 2025"
+          ],
+          [
+            57,
+            "Escola e diversidade"
+          ],
+          [
+            58,
+            "Composição da sociabilidade violenta no Brasil"
+          ],
+          [
+            59,
+            "Violência e jovens empobrecidos"
+          ],
+          [
+            60,
+            "Mundo do trabalho e escola moderna: cidadania e projeto de vida"
+          ],
+          [
+            61,
+            "Imbricações: política, mundo comum e Estado"
+          ],
+          [
+            65,
+            "Coordenação das pesquisas"
+          ]
+        ]
+      }
+    ]
+  }
 }
