@@ -576,7 +576,8 @@
             39,
             "Educação como direito social · UNEB"
           ]
-        ]
+        ],
+        "coverAlt": "Registro da conferência de abertura na UNEB"
       },
       {
         "id": "imprensa",
@@ -643,7 +644,10 @@
             64,
             "Entrevista ao Correio da Bahia"
           ]
-        ]
+        ],
+        "cover": "/assets/img/idealizador/portfolio/tv-bahia-estado-justica.webp",
+        "credit": "Registro da entrevista sobre o papel do Estado e da justiça no Brasil · Portfólio, p. 9.",
+        "coverAlt": "Registro da entrevista sobre o papel do Estado e da justiça no Brasil"
       },
       {
         "id": "reconhecimento",
@@ -672,7 +676,8 @@
             28,
             "Homenagem pelo serviço prestado ao ISBA"
           ]
-        ]
+        ],
+        "coverAlt": "Registro da homenagem com título de Cidadão Cachoeirano"
       },
       {
         "id": "direito",
@@ -723,7 +728,10 @@
             52,
             "Ações contra o feminicídio · Teatro Eva Herz"
           ]
-        ]
+        ],
+        "cover": "/assets/img/idealizador/portfolio/pesquisa-mata-sao-joao.webp",
+        "credit": "Registro da pesquisa sobre violência em Mata de São João · Portfólio, p. 22.",
+        "coverAlt": "Registro da pesquisa sobre violência em Mata de São João"
       },
       {
         "id": "saude",
@@ -758,7 +766,10 @@
             63,
             "Seminário sobre assédio moral · UFRB"
           ]
-        ]
+        ],
+        "cover": "/assets/img/idealizador/portfolio/saude-mental-ufrb.webp",
+        "credit": "Registro da palestra sobre saúde mental, autocuidado e acolhimento na UFRB · Portfólio, p. 42.",
+        "coverAlt": "Registro da palestra sobre saúde mental, autocuidado e acolhimento na UFRB"
       },
       {
         "id": "publicacoes",
@@ -801,7 +812,10 @@
             65,
             "Coordenação das pesquisas"
           ]
-        ]
+        ],
+        "cover": "/assets/img/idealizador/portfolio/livros-publicados.webp",
+        "credit": "Capa de livro publicado apresentada no portfólio · Portfólio, p. 55.",
+        "coverAlt": "Capa de livro publicado apresentada no portfólio"
       }
     ]
   }

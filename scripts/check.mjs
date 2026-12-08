@@ -431,3 +431,10 @@ assert.match(pages.get("/idealizador/"), /id="registros"/);
 const siteSearchIndex=JSON.parse(await readFile(join(root,"assets/search-index.json"),"utf8"));
 assert.ok(siteSearchIndex.length>50);
 assert.ok(siteSearchIndex.some(x=>x.category==="Portfólio"&&x.title.includes("TV Bahia")));
+
+{
+ const covers=founder.portfolioCatalog.groups.map(g=>g.cover);
+ assert.equal(new Set(covers).size,founder.portfolioCatalog.groups.length);
+ for(const cover of covers){await access(join(root,cover));assert.ok(pages.get("/idealizador/").includes(cover));}
+ assert.equal(founder.portfolioCatalog.groups.reduce((n,g)=>n+g.records.length,0),53);
+}

@@ -8,16 +8,18 @@ for(const h of document.querySelectorAll("main h1, main h2, main h3, main h4")){
  if(!h.id&&!document.getElementById(id))h.id=id;
 }
 function revealTarget(){
- const id=decodeURIComponent(location.hash.slice(1));
+ let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
  if(!id)return;
  const target=document.getElementById(id);
  if(target){
+  if(target.closest("[hidden]")){const clear=document.querySelector("[data-research-clear]");if(target.closest("[data-research-record]"))clear?.click();if(target.closest("[data-portfolio-record]")){const q=document.querySelector("#portfolio-query");if(q){q.value="";q.dispatchEvent(new Event("input"));}}}
   const details=target.closest("details")||target.querySelector("details");
   if(details)details.open=true;
   target.scrollIntoView({block:"start",behavior:"instant"});
  }
 }
-if(location.hash.startsWith("#busca-")||location.hash.startsWith("#portfolio-"))requestAnimationFrame(revealTarget);
+if(location.hash.startsWith("#busca-")||location.hash.startsWith("#portfolio-")||location.hash.startsWith("#registro-"))requestAnimationFrame(revealTarget);
+window.addEventListener("hashchange",revealTarget);
 const header=document.querySelector(".header-inner");
 if(header){
  const open=document.createElement("button");
