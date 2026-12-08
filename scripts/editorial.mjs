@@ -26,7 +26,7 @@ export function editorialPages({ data, esc, tag, link, externalLink, picture, in
     const videoId = item.previewVideoId;
     const fallback = item.previewFallback || (item.image ? item : null);
     const fallbackVisual = fallback ? picture(fallback) : '<div class="video-preview-fallback"><small>'+esc(item.vehicle)+'</small><strong>'+esc(item.title)+'</strong><span>Registro audiovisual</span></div>';
-    const preview = '<div class="video-thumbnail video-preview-poster">'+fallbackVisual+(videoId?'<img class="video-remote-preview" src="https://i.ytimg.com/vi/'+esc(videoId)+'/hqdefault.jpg" alt="'+esc("Miniatura do vídeo: "+item.title)+'" width="480" height="360" loading="lazy" decoding="async">':"")+'</div>';
+    const preview = '<div class="video-thumbnail video-preview-poster'+(item.previewCrop === "alba-frame" ? ' video-preview-alba-frame' : '')+'">'+fallbackVisual+(videoId?'<img class="video-remote-preview" src="https://i.ytimg.com/vi/'+esc(videoId)+'/hqdefault.jpg" alt="'+esc("Miniatura do vídeo: "+item.title)+'" width="480" height="360" loading="lazy" decoding="async">':"")+'</div>';
     const videoUrl = videoId ? "https://www.youtube.com/watch?v="+encodeURIComponent(videoId) : item.url;
     const isRecord = item.previewExternal === "record";
     const label = videoId ? "Assistir no YouTube" : isRecord ? "Abrir registro no Instagram" : "Assistir no Instagram";

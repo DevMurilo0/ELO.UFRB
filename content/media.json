@@ -164,7 +164,8 @@
     "imageSourceUrl": "https://www.instagram.com/p/DH1XwaBJlai/",
     "imageSlide": 1,
     "previewExternal": "video",
-    "featured": true
+    "featured": true,
+    "previewCrop": "alba-frame"
   },
   {
     "id": "atarde-trabalho-2026",

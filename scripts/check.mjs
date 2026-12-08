@@ -394,3 +394,8 @@ assert.match(pages.get("/"), /A formação se constrói no encontro/);
 assert.match(pages.get("/"), /escolas, comunidades e territórios/);
 assert.match(pages.get("/idealizador/"), /Sociólogo, urbanista/);
 assert.match(pages.get("/publicacoes/"), /Produção acadêmica do idealizador/);
+
+// Recorte editorial aplicado somente à entrevista ALBA do Instagram.
+assert.equal(media.filter(item => item.previewCrop === "alba-frame").length, 1);
+assert.equal(media.find(item => item.previewCrop === "alba-frame").id, "alba-entrevista-indexada");
+assert.equal((pages.get("/idealizador/").match(/video-preview-alba-frame/g) || []).length, 1);

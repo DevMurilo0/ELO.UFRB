@@ -6015,3 +6015,20 @@ figure.archive-action-image { margin: 0; }
   .founder-media .media-grid > article { padding-block:28px; }
 }
 @media(prefers-reduced-motion:reduce) { .founder-media .video-play-icon { transition:none; } }
+
+/* ALBA: recorte do fotograma original (828 x 1472), sem as faixas do Reel. */
+.founder-media .video-preview-poster.video-preview-alba-frame > picture {
+  position:absolute; inset:0; overflow:hidden; background:#171615;
+}
+.founder-media .video-preview-poster.video-preview-alba-frame > picture::before {
+  content:none;
+}
+.founder-media .video-preview-poster.video-preview-alba-frame > picture > img {
+  position:absolute; left:0; top:-108%; width:100%; height:auto;
+  max-width:none; max-height:none; display:block; object-fit:fill;
+}
+.founder-media .media-outbound:has(.video-preview-alba-frame) > .video-play-icon {
+  inset:auto clamp(12px,2vw,22px) clamp(12px,2vw,22px) auto;
+  margin:0; width:clamp(48px,6vw,64px); height:clamp(48px,6vw,64px);
+  font-size:clamp(19px,2vw,24px);
+}
