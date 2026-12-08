@@ -188,13 +188,9 @@
       "image": "https://cdn.atarde.com.br/img/Artigo-Destaque/1390000/720x850/da-promessa-ao-cativeiro-baianos-ainda-enfrentam-r0139677600202607280941-ScaleDownProportional.webp?fallback=https%3A%2F%2Fcdn.atarde.com.br%2Fimg%2FArtigo-Destaque%2F1390000%2Fda-promessa-ao-cativeiro-baianos-ainda-enfrentam-r0139677600202607280941.jpg%3Fxid%3D7156158&xid=7156158",
       "credit": "Imagem da reportagem original",
       "sourceUrl": "https://atarde.com.br/brasil/da-promessa-ao-cativeiro-baianos-ainda-enfrentam-rotina-de-trabalho-analogo-a-escravidao-1396776?_=amp",
-      "archivePhoto": {
-        "image": "/assets/img/idealizador/antonio-mateus-alas-2026.webp",
-        "alt": "Antônio Mateus de Carvalho Soares apresentando sua pesquisa, sentado diante de um notebook e de uma projeção, no ALAS 2026",
-        "credit": "Antônio Mateus no ALAS 2026 · acervo @ams.dialogos, slide 11.",
-        "sourceId": "ig-DbeSbxkEd6g",
-        "position": "50% 43%"
-      }
+      "illustration": "/assets/img/idealizador/temas/atarde-trabalho-2026.svg",
+      "illustrationLabel": "Direitos do trabalho",
+      "imageType": "article"
     }
   },
   {
@@ -219,13 +215,9 @@
       "image": "https://adm.aratuon.com.br/assets/0e5e89b4-2cb7-4200-bbcf-ace8bd80ec9d.jpeg?height=400&width=600",
       "credit": "Imagem da reportagem original",
       "sourceUrl": "https://aratuon.com.br/seguranca/o-que-e-o-trafico-de-luxo-como-funciona-esquema-e-conexao-com-rainha-do-privacy-/",
-      "archivePhoto": {
-        "image": "/assets/img/idealizador/retrato-campanha-2026.jpg",
-        "alt": "Retrato em destaque durante a campanha Setembro Amarelo 2026, com sorriso e aplausos",
-        "credit": "Acervo da campanha Setembro Amarelo · 2026.",
-        "sourceId": "acervo-fotografico-setembro-2026",
-        "position": "50% 36%"
-      }
+      "illustration": "/assets/img/idealizador/temas/aratu-entrevista-2026.svg",
+      "illustrationLabel": "Desigualdades e criminalidade",
+      "imageType": "article"
     }
   },
   {
@@ -245,13 +237,8 @@
       "name": "MASSA!",
       "topic": "Segurança e sociedade",
       "type": "press",
-      "archivePhoto": {
-        "image": "/assets/img/idealizador/retrato-campanha-2026.jpg",
-        "alt": "Retrato em destaque durante a campanha Setembro Amarelo 2026, com sorriso e aplausos",
-        "credit": "Acervo da campanha Setembro Amarelo · 2026.",
-        "sourceId": "acervo-fotografico-setembro-2026",
-        "position": "50% 36%"
-      }
+      "illustration": "/assets/img/idealizador/temas/massa-2025.svg",
+      "illustrationLabel": "Crime organizado e território"
     }
   },
   {
@@ -272,13 +259,8 @@
       "name": "Bahia Notícias",
       "topic": "Política e sociedade",
       "type": "press",
-      "archivePhoto": {
-        "image": "/assets/img/idealizador/antonio-mateus-alas-2026.webp",
-        "alt": "Antônio Mateus de Carvalho Soares apresentando sua pesquisa, sentado diante de um notebook e de uma projeção, no ALAS 2026",
-        "credit": "Antônio Mateus no ALAS 2026 · acervo @ams.dialogos, slide 11.",
-        "sourceId": "ig-DbeSbxkEd6g",
-        "position": "50% 43%"
-      }
+      "illustration": "/assets/img/idealizador/temas/bahianoticias-protestos-2013.svg",
+      "illustrationLabel": "Manifestações sociais"
     }
   },
   {
@@ -303,13 +285,9 @@
       "image": "https://i0.wp.com/jornalgrandebahia.com.br/wp-content/uploads/2019/09/Pesquisador-Antonio-Mateus-Soares-sociologo-do-Observatorio-Social-da-Juventude-da-UFRB-201909101.jpg?fit=2400%2C1600&quality=100&ssl=1",
       "credit": "Imagem da reportagem original",
       "sourceUrl": "https://jornalgrandebahia.com.br/2019/09/e-necessario-falar-sobre-o-suicidio-diz-sociologo-antonio-mateus-soares-pesquisador-do-observatorio-social-da-juventude-da-ufrb/",
-      "archivePhoto": {
-        "image": "/assets/img/idealizador/retrato-campanha-2026.jpg",
-        "alt": "Retrato em destaque durante a campanha Setembro Amarelo 2026, com sorriso e aplausos",
-        "credit": "Acervo da campanha Setembro Amarelo · 2026.",
-        "sourceId": "acervo-fotografico-setembro-2026",
-        "position": "50% 36%"
-      }
+      "illustration": "/assets/img/idealizador/temas/jgb-saude-2019.svg",
+      "illustrationLabel": "Diálogo e prevenção",
+      "imageType": "article"
     }
   },
   {
@@ -330,13 +308,8 @@
       "name": "Jornal Laboratório · UFBA",
       "topic": "Entrevista · Edição 2019.2",
       "type": "press",
-      "archivePhoto": {
-        "image": "/assets/img/idealizador/antonio-mateus-alas-2026.webp",
-        "alt": "Antônio Mateus de Carvalho Soares apresentando sua pesquisa, sentado diante de um notebook e de uma projeção, no ALAS 2026",
-        "credit": "Antônio Mateus no ALAS 2026 · acervo @ams.dialogos, slide 11.",
-        "sourceId": "ig-DbeSbxkEd6g",
-        "position": "50% 43%"
-      }
+      "illustration": "/assets/img/idealizador/temas/ufba-jornal-2019.svg",
+      "illustrationLabel": "Pobreza e segurança pública"
     }
   },
   {
@@ -357,13 +330,8 @@
       "name": "O Paredão",
       "topic": "Entrevista escrita",
       "type": "press",
-      "archivePhoto": {
-        "image": "/assets/img/idealizador/retrato-campanha-2026.jpg",
-        "alt": "Retrato em destaque durante a campanha Setembro Amarelo 2026, com sorriso e aplausos",
-        "credit": "Acervo da campanha Setembro Amarelo · 2026.",
-        "sourceId": "acervo-fotografico-setembro-2026",
-        "position": "50% 36%"
-      }
+      "illustration": "/assets/img/idealizador/temas/paredao-entrevista.svg",
+      "illustrationLabel": "Educação e trajetória"
     }
   },
   {
@@ -384,13 +352,8 @@
       "name": "TV UFRB",
       "topic": "Conexões 2021",
       "type": "university",
-      "archivePhoto": {
-        "image": "/assets/img/acervo/setembro-2026/registro-3532.jpg",
-        "alt": "Mesa de debate vista de trás, diante do auditório cheio",
-        "credit": "Debates e escuta coletiva · Acervo cedido ao portal, Setembro Amarelo 2026.",
-        "sourceId": "acervo-fotografico-setembro-2026",
-        "position": "50% 50%"
-      }
+      "illustration": "/assets/img/idealizador/temas/ufrb-conexoes-2021.svg",
+      "illustrationLabel": "Universidade e cidade"
     }
   },
   {
@@ -412,13 +375,8 @@
       "name": "TV UFRB",
       "topic": "Educação e políticas afirmativas",
       "type": "university",
-      "archivePhoto": {
-        "image": "/assets/img/idealizador/jubra-gt02-2026.webp",
-        "alt": "Antônio Mateus, Fabiana Costa e Maria Conceição no registro da coordenação do GT 02 do X JUBRA",
-        "credit": "Registro da coordenação do GT 02 · acervo @ams.dialogos",
-        "sourceId": "ig-DcT2X79RBor",
-        "position": "50% 40%"
-      }
+      "illustration": "/assets/img/idealizador/temas/ufrb-educacao-2021.svg",
+      "illustrationLabel": "Educação e inclusão"
     }
   },
   {
@@ -439,13 +397,8 @@
       "name": "TV UFRB",
       "topic": "Saúde mental e educação",
       "type": "university",
-      "archivePhoto": {
-        "image": "/assets/img/acervo/setembro-2026/registro-3532.jpg",
-        "alt": "Mesa de debate vista de trás, diante do auditório cheio",
-        "credit": "Debates e escuta coletiva · Acervo cedido ao portal, Setembro Amarelo 2026.",
-        "sourceId": "acervo-fotografico-setembro-2026",
-        "position": "50% 50%"
-      }
+      "illustration": "/assets/img/idealizador/temas/ufrb-rede-apoio-2021.svg",
+      "illustrationLabel": "Rede de cuidado"
     }
   },
   {
@@ -466,13 +419,8 @@
       "name": "TV UFRB",
       "topic": "Ciências Sociais",
       "type": "university",
-      "archivePhoto": {
-        "image": "/assets/img/idealizador/antonio-mateus-alas-2026.webp",
-        "alt": "Antônio Mateus de Carvalho Soares apresentando sua pesquisa, sentado diante de um notebook e de uma projeção, no ALAS 2026",
-        "credit": "Antônio Mateus no ALAS 2026 · acervo @ams.dialogos, slide 11.",
-        "sourceId": "ig-DbeSbxkEd6g",
-        "position": "50% 43%"
-      }
+      "illustration": "/assets/img/idealizador/temas/ufrb-ppp-2021.svg",
+      "illustrationLabel": "Projeto político-pedagógico"
     }
   },
   {
@@ -494,13 +442,12 @@
       "name": "TV UFRB",
       "topic": "Setembro Amarelo",
       "type": "university",
-      "archivePhoto": {
-        "image": "/assets/img/acervo/setembro-2026/registro-3532.jpg",
-        "alt": "Mesa de debate vista de trás, diante do auditório cheio",
-        "credit": "Debates e escuta coletiva · Acervo cedido ao portal, Setembro Amarelo 2026.",
-        "sourceId": "acervo-fotografico-setembro-2026",
-        "position": "50% 50%"
-      }
+      "illustration": "/assets/img/idealizador/temas/ufrb-setembro-2021.svg",
+      "illustrationLabel": "Setembro Amarelo",
+      "image": "https://ufrb.edu.br/portal1/components/com_chronoforms5/chronoforms/uploads/evento/20210913103132_CARD_2_SETEMBRO_AMARELO.jpg",
+      "credit": "Cartaz da programação oficial da UFRB",
+      "sourceUrl": "https://www.ufrb.edu.br/portal1/component/chronoforms5/?chronoform=ver-evento&id=1507",
+      "imageType": "poster"
     }
   },
   {
@@ -522,13 +469,12 @@
       "name": "UFRB · CISO Inter Cursos",
       "topic": "Entrevista e mediação",
       "type": "university",
-      "archivePhoto": {
-        "image": "/assets/img/idealizador/alas-coletivo-2026.webp",
-        "alt": "Participantes do Congresso Latino-Americano de Sociologia reunidos em uma fotografia coletiva em salão de evento",
-        "credit": "Registro do ALAS 2026 · acervo @ams.dialogos",
-        "sourceId": "ig-DbeSbxkEd6g",
-        "position": "50% 40%"
-      }
+      "illustration": "/assets/img/idealizador/temas/ufrb-coronavirus-2020.svg",
+      "illustrationLabel": "Coronavírus e prevenção",
+      "image": "https://ufrb.edu.br/portal1/components/com_chronoforms5/chronoforms/uploads/evento/20200518084807_20200518004451_4-CARD_CISO_INTER_CURSO_MEDICINA_FERNANDO.jpg",
+      "credit": "Cartaz da programação oficial da UFRB",
+      "sourceUrl": "https://www.ufrb.edu.br/portal1/component/chronoforms5/?chronoform=ver-evento&id=952",
+      "imageType": "poster"
     }
   },
   {
@@ -550,13 +496,13 @@
       "name": "Trincheiras de Ideias",
       "topic": "Debate universitário",
       "type": "university",
-      "archivePhoto": {
-        "image": "/assets/img/idealizador/jubra-gt02-2026.webp",
-        "alt": "Antônio Mateus, Fabiana Costa e Maria Conceição no registro da coordenação do GT 02 do X JUBRA",
-        "credit": "Registro da coordenação do GT 02 · acervo @ams.dialogos",
-        "sourceId": "ig-DcT2X79RBor",
-        "position": "50% 40%"
-      }
+      "illustration": "/assets/img/idealizador/temas/ufrb-trincheiras-2020.svg",
+      "illustrationLabel": "Segurança pública e pandemia",
+      "image": "https://ufrb.edu.br/portal1/components/com_chronoforms5/chronoforms/uploads/evento/20200824142308_94ee2f18-bfa4-49e3-8f8b-6653bbd8feed.jpeg",
+      "credit": "Cartaz da programação oficial da UFRB",
+      "sourceUrl": "https://www.ufrb.edu.br/portal1/component/chronoforms5/?chronoform=ver-evento&id=1103",
+      "imageType": "poster",
+      "videoUrl": "https://www.youtube.com/watch?v=VeqWcvOaZS8"
     }
   }
 ]

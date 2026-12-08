@@ -6076,3 +6076,10 @@ figure.archive-action-image { margin: 0; }
 .founder-media .media-editorial-entry:has(.media-editorial-photo:not([hidden])) .media-editorial-original-credit { display:block; }
 .founder-media .media-editorial-photographic .media-editorial-arrow { background:rgba(0,0,0,.35); }
 .founder-media .media-editorial-credit { max-width:100%; line-height:1.4; opacity:.8; }
+
+/* Ilustrações temáticas individuais: nunca usar fotografias de outros eventos. */
+.founder-media .media-editorial-thematic .media-editorial-illustration { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; z-index:0; }
+.founder-media .media-editorial-thematic .media-editorial-art::after { background:linear-gradient(180deg,rgba(0,0,0,.58),transparent 23%,transparent 72%,rgba(0,0,0,.76)); }
+.founder-media .media-editorial-thematic .media-editorial-poster { object-fit:contain; background:#171615; }
+.founder-media .media-editorial-thematic .media-editorial-top,.founder-media .media-editorial-thematic .media-editorial-bottom { text-shadow:0 1px 5px #000; }
+.founder-media .media-editorial-thematic .media-editorial-art:has(.media-editorial-photo:not([hidden])) .media-editorial-illustration { visibility:hidden; }
