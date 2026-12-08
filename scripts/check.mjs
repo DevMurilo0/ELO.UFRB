@@ -433,3 +433,17 @@ for (const entry of siteSearchIndex) {
 }
 const profileImages = [...profile.split("<main")[1].split("</main>")[0].matchAll(/<img\b[^>]*? src="([^"]+)"/g)].map(match=>match[1]);
 assert.equal(new Set(profileImages).size,profileImages.length,"Imagens únicas na página Idealizador");
+
+{
+  const contextualRecords = founder.activities.filter(record=>record.contextVisual);
+  assert.equal(contextualRecords.length,2);
+  for(const record of contextualRecords){
+    const visual=record.contextVisual;
+    assert.ok(sourceIds.has(visual.sourceId));
+    assert.ok(profile.includes(visual.caption));
+    assert.ok(profile.includes(sources.find(source=>source.id===visual.sourceId).originUrl));
+    assert.ok(!record.image,"Material de contexto não deve ser cadastrado como foto da atividade");
+  }
+  assert.match(profile,/CC BY 3\.0/);
+  assert.match(profile,/Resolução CEJUVE nº 01\/2025/);
+}

@@ -204,7 +204,19 @@
         "Direitos Humanos",
         "Violência"
       ],
-      "recordId": "registro-ig-dj6m6vutbno"
+      "recordId": "registro-ig-dj6m6vutbno",
+      "contextVisual": {
+        "type": "historical-photo",
+        "sourceId": "commons-florestan-contexto",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Florestan_Fernandes_%28cropped%29.jpg",
+        "width": 298,
+        "height": 435,
+        "alt": "Retrato histórico do sociólogo Florestan Fernandes",
+        "caption": "Florestan Fernandes — fotografia histórica, não registro da mesa-redonda.",
+        "credit": "Biblioteca Digital Curt Nimuendajú / Wikimedia Commons (recorte publicado no Commons)",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+      }
     },
     {
       "title": "Políticas de juventude no Recôncavo",
@@ -216,7 +228,15 @@
         "Educação",
         "Direitos Humanos"
       ],
-      "recordId": "registro-ig-dlazzjnrucm"
+      "recordId": "registro-ig-dlazzjnrucm",
+      "contextVisual": {
+        "type": "official-document",
+        "sourceId": "doe-cejuve-2025-06-26",
+        "title": "Resolução CEJUVE nº 01/2025",
+        "dateLabel": "Diário Oficial da Bahia · 26 de junho de 2025",
+        "summary": "O ato faz referência à deliberação do pleno do CEJUVE de 14 de junho de 2025.",
+        "caption": "Documento complementar que confirma a data da reunião; não identifica a participação do professor."
+      }
     }
   ],
   "portfolioHighlights": [

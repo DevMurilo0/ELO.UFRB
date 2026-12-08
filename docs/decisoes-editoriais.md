@@ -58,3 +58,9 @@ O motivo circular representa os três campos em relação. Linhas finas, módulo
 - `/conteudos/`: acervo digital e acesso aos canais.
 
 “O ELO” e “Sobre” foram unificados para evitar duas páginas com a mesma finalidade. A proposta de 2025 a 2027 tem seção própria em `/sobre/#renovacao`.
+
+## Complementos aos registros de atuação de 2025 (08/12/2026)
+
+- Florestan Fernandes: fotografia histórica disponível sob CC BY 3.0 na Wikimedia Commons, creditada à Biblioteca Digital Curt Nimuendajú; a página de origem identifica o recorte. Não é fotografia da mesa-redonda. URL externa estável, sem reprodução do Reel.
+- Políticas de juventude: Resolução CEJUVE nº 01/2025, Diário Oficial de 26/06/2025, confirma a deliberação em reunião de 14/06/2025. Prévia em HTML de autoria editorial, não captura do Diário Oficial; o ato não identifica a presença do idealizador. O link original do Instagram permanece.
+- A publicação do PDF integral do portfólio e a reprodução das fotos originais dos dois Reels continuam condicionadas à autorização específica. Os novos elementos não modificam o acervo autorizado anterior.

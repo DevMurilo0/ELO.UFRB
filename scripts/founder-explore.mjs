@@ -7,6 +7,16 @@ export function founderUi(founder, sources, formatDate, esc, picture) {
     <div class="profile-query-field">${searchIcon}<input id="profile-query" type="search" placeholder="Tema, obra ou atividade" autocomplete="off"></div>
     <p data-search-message role="status"></p><div data-search-list></div></form>`;
 
+  const contextVisual = record => {
+    const visual = record.contextVisual;
+    if (!visual) return "";
+    const source = sources.find(item=>item.id===visual.sourceId);
+    if (!source) throw new Error("Fonte contextual não registrada: "+visual.sourceId);
+    const link = (url, label) => '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
+    if (visual.type === "historical-photo") return '<figure class="activity-context activity-context-photo"><a href="'+esc(source.originUrl)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(visual.imageUrl)+'" alt="'+esc(visual.alt)+'" width="'+visual.width+'" height="'+visual.height+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a><figcaption>'+esc(visual.caption)+'</figcaption><p class="activity-context-credit">'+esc(visual.credit)+' · '+link(visual.licenseUrl,visual.license)+' · '+link(source.originUrl,"Fonte")+'</p></figure>';
+    if (visual.type === "official-document") return '<figure class="activity-context activity-context-document"><a class="activity-document-preview" href="'+esc(source.originUrl)+'" target="_blank" rel="noopener noreferrer"><span class="activity-document-kicker">Documento oficial · Bahia</span><strong>'+esc(visual.title)+'</strong><small>'+esc(visual.dateLabel)+'</small><span>'+esc(visual.summary)+'</span><span class="activity-document-link">Consultar documento (PDF) ↗</span></a><figcaption>'+esc(visual.caption)+'</figcaption></figure>';
+    throw new Error("Tipo de material contextual inválido");
+  };
   const records = [...founder.activities].sort((a,b)=>b.date.localeCompare(a.date));
   const axes = founder.axes.map(axis => `<article class="axis-row"><h3>${esc(axis.title)}</h3><div><p>${esc(axis.text)}</p>
     ${records.filter(record=>record.topics.includes(axis.title)).map(record=>`<a href="#${esc(record.recordId)}">${esc(record.title)}</a>`).join("")}</div></article>`).join("");
@@ -17,7 +27,7 @@ export function founderUi(founder, sources, formatDate, esc, picture) {
       const source = sources.find(item=>item.id===record.sourceId);
       return `<article class="activity-row" id="${esc(record.recordId)}"><header><time datetime="${esc(record.date)}">${esc(formatDate(record.date))}</time><small>${esc(record.dateLabel)}</small></header>
       <div><h3>${esc(record.title)}</h3><p>${esc(record.description)}</p><a class="text-link" href="${esc(source.originUrl)}">Consultar o registro original ↗</a></div>
-      ${record.image ? `<figure><a href="${esc(record.image)}">${picture(record)}</a><figcaption>${esc(record.imageCredit)}</figcaption></figure>` : ""}</article>`;
+      ${record.image ? `<figure><a href="${esc(record.image)}">${picture(record)}</a><figcaption>${esc(record.imageCredit)}</figcaption></figure>` : contextVisual(record)}</article>`;
     }).join("")}</div></section>`;
 
   const plates = catalog.selection.map(item => {

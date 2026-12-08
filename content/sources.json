@@ -1409,5 +1409,30 @@
     "verificationStatus": "public_metadata_verified",
     "checkedAt": "2026-12-07",
     "notes": "Entrevista integral localizada na página coletiva O Paredão, sob o nome completo do professor."
+  },
+  {
+    "id": "commons-florestan-contexto",
+    "title": "Florestan Fernandes (cropped).jpg",
+    "type": "fotografia histórica licenciada",
+    "source": "Biblioteca Digital Curt Nimuendajú · Wikimedia Commons",
+    "originUrl": "https://commons.wikimedia.org/wiki/File:Florestan_Fernandes_(cropped).jpg",
+    "verified": true,
+    "verificationStatus": "public_metadata_verified",
+    "checkedAt": "2026-12-08",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "notes": "Retrato histórico do sociólogo, recorte publicado no Commons em 28/03/2025, proveniente da Biblioteca Digital Curt Nimuendajú. Contexto temático, não registro da mesa-redonda de 2025. Arquivo remoto exibido sem recorte adicional."
+  },
+  {
+    "id": "doe-cejuve-2025-06-26",
+    "title": "Resolução CEJUVE nº 01/2025",
+    "type": "ato oficial",
+    "source": "Diário Oficial do Estado da Bahia · SERIN",
+    "originUrl": "https://www.ba.gov.br/serin/sites/site-serin/files/2025-06/Cejuve%20Resoluc%CC%A7a%CC%83o%2001%2026_06_2025_1.pdf#page=1",
+    "publicationDate": "2025-06-26",
+    "verified": true,
+    "verificationStatus": "institutional_verified",
+    "checkedAt": "2026-12-08",
+    "notes": "O ato menciona a deliberação da reunião ordinária do pleno do CEJUVE de 14/06/2025, sobre o edital eleitoral. Confirma a data da reunião, não a presença de Antônio Mateus, nem todos os detalhes do registro do Instagram. Texto acessível; imagem da página não recuperada."
   }
 ]
