@@ -408,3 +408,13 @@ assert.equal((pages.get("/idealizador/").match(/video-preview-alba-frame/g) || [
   assert.equal((section.match(/class="media-entry media-editorial-entry"/g)||[]).length,supplementary.length);
   assert.equal((section.match(/class="media-editorial-thumb /g)||[]).length,supplementary.length);
 }
+
+{
+ const supplementary = media.filter(item=>!item.featured);
+ for(const item of supplementary) {
+   assert.ok(item.editorialCover.archivePhoto?.image.startsWith("/assets/"),"Foto local de acervo");
+   await access(join(root,item.editorialCover.archivePhoto.image));
+ }
+ const section = pages.get("/idealizador/").split('id="midia"')[1].split("</section>")[0];
+ assert.equal((section.match(/class="media-editorial-archive"/g)||[]).length,supplementary.length);
+}

@@ -6057,3 +6057,22 @@ figure.archive-action-image { margin: 0; }
 .founder-media .media-editorial-credit { display:block; color:rgba(255,255,255,.65); font-size:12px; }
 @media(max-width:760px){.founder-media .media-editorial-art{padding:clamp(12px,4vw,24px)}.founder-media .media-editorial-center strong{font-size:clamp(14px,4.3vw,23px)}}
 @media(prefers-reduced-motion:reduce){.founder-media .media-editorial-arrow{transition:none}}
+
+/* Miniaturas fotográficas: acervo local sempre visível; foto original quando disponível. */
+.founder-media .media-editorial-photographic .media-editorial-art { padding:clamp(12px,2vw,24px); }
+.founder-media .media-editorial-photographic .media-editorial-art::before { display:none; }
+.founder-media .media-editorial-archive { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; z-index:0; }
+.founder-media .media-editorial-photographic .media-editorial-art::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.68),transparent 27%,transparent 58%,rgba(0,0,0,.83)); z-index:1; pointer-events:none; }
+.founder-media .media-editorial-photographic .media-editorial-photo { z-index:1; }
+.founder-media .media-editorial-photographic .media-editorial-art:has(.media-editorial-photo:not([hidden]))::after { z-index:1; }
+.founder-media .media-editorial-photographic .media-editorial-top { text-shadow:0 1px 5px #000; }
+.founder-media .media-editorial-photographic .media-editorial-bottom { border-top:0; }
+.founder-media .media-editorial-labels { display:flex; flex-direction:column; gap:3px; }
+.founder-media .media-editorial-labels small { font-size:clamp(9px,1vw,12px); font-weight:500; color:#f3ede7; }
+.founder-media .media-editorial-original-label,.founder-media .media-editorial-original-credit { display:none; }
+.founder-media .media-editorial-art:has(.media-editorial-photo:not([hidden])) .media-editorial-archive-label { display:none; }
+.founder-media .media-editorial-art:has(.media-editorial-photo:not([hidden])) .media-editorial-original-label { display:block; }
+.founder-media .media-editorial-entry:has(.media-editorial-photo:not([hidden])) .media-editorial-credit:not(.media-editorial-original-credit) { display:none; }
+.founder-media .media-editorial-entry:has(.media-editorial-photo:not([hidden])) .media-editorial-original-credit { display:block; }
+.founder-media .media-editorial-photographic .media-editorial-arrow { background:rgba(0,0,0,.35); }
+.founder-media .media-editorial-credit { max-width:100%; line-height:1.4; opacity:.8; }
