@@ -297,6 +297,7 @@ try {
   await cp(join(root,"scripts"),join(fixtureRoot,"scripts"),{recursive:true});
   await mkdir(join(fixtureRoot,"assets/js"),{recursive:true});
   await cp(join(root,"assets/js/calendar.mjs"),join(fixtureRoot,"assets/js/calendar.mjs"));
+  await cp(join(root,"assets/img/idealizador/portfolio/paginas"),join(fixtureRoot,"assets/img/idealizador/portfolio/paginas"),{recursive:true});
   await writeFile(join(fixtureRoot,"content/events.json"),"[]");
   execFileSync(process.execPath,[join(fixtureRoot,"scripts/build.mjs")],{env:{...process.env,ELO_BUILD_DATE:"2026-10-18"},stdio:"pipe"});
   const emptyHome = await readFile(join(fixtureRoot,"index.html"),"utf8");
@@ -450,3 +451,15 @@ assert.equal(new Set(profileImages).size,profileImages.length,"Imagens únicas n
 
 assert.ok(siteSearchIndex.some(item=>item.category==="Documento oficial"&&item.title==="Resolução CEJUVE nº 01/2025"));
 assert.ok(siteSearchIndex.some(item=>item.category==="Fotografias"&&item.title==="Florestan Fernandes — fotografia histórica"));
+
+{
+ const catalog=founder.portfolioCatalog;
+ const pdf=await readFile(join(root,catalog.selectionDocument));
+ assert.ok(pdf.subarray(0,8).toString()==="%PDF-1.4");
+ assert.match(pdf.toString("latin1"), /\/Type \/Pages \/Count 53\b/);
+ assert.ok(profile.includes(catalog.selectionDocument));
+ assert.match(profile, /<h2[^>]*>Portfólio<\/h2>/);
+ assert.doesNotMatch(profile, /<a id="folio-image"/);
+ assert.match(profile, /id="folio-source"/);
+ for(const source of Object.values(catalog.pageSources)) assert.ok(sourceIds.has(source.sourceId));
+}

@@ -1434,5 +1434,17 @@
     "verificationStatus": "institutional_verified",
     "checkedAt": "2026-12-08",
     "notes": "O ato menciona a deliberação da reunião ordinária do pleno do CEJUVE de 14/06/2025, sobre o edital eleitoral. Confirma a data da reunião, não a presença de Antônio Mateus, nem todos os detalhes do registro do Instagram. Texto acessível; imagem da página não recuperada."
+  },
+  {
+    "id": "cachoeira-titulo-2023",
+    "title": "Resumo da Sessão Ordinária da Câmara Municipal da Cachoeira desta segunda (18/09)",
+    "type": "cobertura jornalística",
+    "source": "Diário da Notícia",
+    "originUrl": "https://www.diariodanoticia.com/2023/09/resumo-da-sessao-ordinaria-da-camara_19.html",
+    "publicationDate": "2023-09-19",
+    "verified": true,
+    "verificationStatus": "public_metadata_verified",
+    "checkedAt": "2026-12-08",
+    "notes": "Notícia registra a aprovação do projeto de resolução que concede o título de Cidadão Cachoeirano a Antônio Mateus Soares. Não comprova a data da entrega do diploma."
   }
 ]

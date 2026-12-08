@@ -243,7 +243,7 @@
     {
       "type": "Trajetória e reconhecimento",
       "title": "Título de Cidadão Cachoeirano",
-      "text": "O portfólio ilustrado apresenta o reconhecimento da Câmara Municipal de Cachoeira ao professor. O registro inclui fotografia com o diploma e imagem do documento; a data da entrega não está especificada no texto do portfólio.",
+      "text": "O portfólio apresenta o reconhecimento da Câmara Municipal de Cachoeira ao professor. O registro inclui fotografia com o diploma e imagem do documento; a data da entrega não está especificada no texto do portfólio.",
       "pages": "24",
       "sourceId": "portfolio-ams-2026",
       "recordPages": [
@@ -569,7 +569,7 @@
     }
   ],
   "portfolioCatalog": {
-    "title": "Portfólio Ilustrado · 2026",
+    "title": "Portfólio · 2026",
     "pageCount": 65,
     "summary": "Educador, palestrante e conferencista. O material apresenta registros de atuação acadêmica, formação profissional, entrevistas, reconhecimento público e pesquisas.",
     "groups": [
@@ -895,6 +895,25 @@
         "width": 236,
         "height": 326
       }
-    ]
+    ],
+    "originalDocument": "/assets/img/idealizador/portfolio/portfolio-antonio-mateus-2026.pptx",
+    "selectionDocument": "/assets/img/idealizador/portfolio/portfolio-selecao-2026.pdf",
+    "pageSources": {
+      "21": {
+        "url": "https://www.youtube.com/watch?v=H3kdybSS-c4",
+        "label": "Assistir à entrevista na TV ALBA",
+        "sourceId": "tv-alba-entrevista-2023"
+      },
+      "24": {
+        "url": "https://www.diariodanoticia.com/2023/09/resumo-da-sessao-ordinaria-da-camara_19.html",
+        "label": "Ler notícia sobre a concessão do título",
+        "sourceId": "cachoeira-titulo-2023"
+      },
+      "55": {
+        "url": "https://www.escavador.com/sobre/840291/antonio-mateus-de-carvalho-soares",
+        "label": "Consultar referência bibliográfica de Identidade",
+        "sourceId": "escavador-mateus"
+      }
+    }
   }
 }

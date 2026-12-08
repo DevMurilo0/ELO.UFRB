@@ -68,7 +68,7 @@ export function enrichIndex(index, data) {
     ["formacao","Formação","Percurso acadêmico e docência"],["producao","Produção acadêmica","Livros, artigos e trabalhos selecionados"],
     ["midia","Entrevistas e debates","Imprensa, rádio e televisão"],["elo-em-atividade","Fotografias","Fotos e registros de atividades"],
     ["elo-em-video","Vídeos","Acervo audiovisual"],["registros","Registros de atividades","Pesquisa e atuação documentada"],
-    ["portfolio-2026","Portfólio ilustrado de 2026",f.portfolioCatalog.summary],
+    ["portfolio-2026","Portfólio de 2026",f.portfolioCatalog.summary],
   ];
   for (const [id,title,description] of sections) {
     index.push({title,description,category:"Idealizador",href:"/idealizador/#"+id});

@@ -1,3 +1,4 @@
+import { preparePortfolioDocuments } from "./portfolio-document.mjs";
 import { enrichIndex, indexPage, searchIcon } from "./search-index.mjs";
 import { enhanceSeo } from "./seo.mjs";
 import { editorialPages, actionDossier, documentedAction, archiveGallery } from "./editorial.mjs";
@@ -17,6 +18,7 @@ data.events = JSON.parse(
   await readFile(join(root, "content/events.json"), "utf8"),
 );
 data.idealizador = JSON.parse(await readFile(join(root, "content/idealizador.json"), "utf8"));
+await preparePortfolioDocuments(root,data.idealizador.portfolioCatalog);
 data.publicationArchive = JSON.parse(await readFile(join(root, "content/publications.json"), "utf8"));
 data.partners = JSON.parse(await readFile(join(root, "content/partners.json"), "utf8"));
 data.media = JSON.parse(await readFile(join(root, "content/media.json"), "utf8"));

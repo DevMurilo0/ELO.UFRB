@@ -72,10 +72,13 @@ if (reader) {
     for (const note of document.querySelectorAll("[data-folio-pages]")) {
       note.hidden = !note.dataset.folioPages.split(" ").includes(number);
     }
-    const link = document.querySelector("#folio-image");
-    link.href = "/assets/img/idealizador/portfolio/paginas/"+number+".jpg";
-    link.firstElementChild.src = link.href;
-    link.firstElementChild.alt = reader.selectedOptions[0].text;
+    const image = document.querySelector("#folio-image img");
+    const option = reader.selectedOptions[0];
+    image.src = "/assets/img/idealizador/portfolio/paginas/"+number+".jpg";
+    image.alt = option.text;
+    const source = document.querySelector("#folio-source");
+    source.href = option.dataset.source;
+    source.textContent = option.dataset.sourceLabel+" ↗";
     reader.scrollIntoView({block:"start"});
   };
   reader.addEventListener("change",()=>{location.hash = "folio-"+reader.value});

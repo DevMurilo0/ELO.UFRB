@@ -6121,7 +6121,7 @@ figure.archive-action-image { margin: 0; }
 .folio-plate h3 { margin: 6px 0; }
 .folio-plate p { margin: 0; }
 .folio-plate:first-child { grid-column: 1/-1; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px,6vw,90px); align-items: center; }
-.folio-plate:first-child > a { background: #eae8e1; padding: 16px; }
+.folio-plate:first-child > .folio-visual { background: #eae8e1; padding: 16px; }
 .folio-plate:first-child img { margin: auto; }
 .folio-plate:first-child h3 { font: 400 clamp(28px,4vw,54px)/1.16 var(--serif); }
 .folio-plate:last-child { grid-column: 1/-1; display: flex; align-items: center; gap: 30px; }
@@ -6163,7 +6163,7 @@ main [id^="busca-"] { scroll-margin-top: 140px; }
 
 /* Material contextual: distinto dos registros fotográficos das atividades. */
 .activity-row .activity-context { min-width:0; margin:0; }
-.activity-context-photo > a { display:block; background:#e9e6df; padding:12px; }
+.activity-context-photo > .activity-context-visual { display:block; background:#e9e6df; padding:12px; }
 .activity-context-photo img { display:block; max-width:100%; width:auto; height:auto; max-height:255px; margin:auto; object-fit:contain; }
 .activity-context figcaption { margin-top:10px; line-height:1.45; }
 .activity-context-credit { font-size:12px; line-height:1.55; color:var(--muted); margin:7px 0 0; }
@@ -6176,3 +6176,9 @@ main [id^="busca-"] { scroll-margin-top: 140px; }
 .activity-document-link { border-top:1px solid var(--line); padding-top:10px; font-weight:650; color:var(--red); }
 .activity-document-preview:hover .activity-document-link { text-decoration:underline; }
 @media(max-width:760px){.activity-context-photo img{max-height:320px}.activity-document-preview{padding:18px}}
+
+/* Preserve the portfolio layout; sources and document links sit below the captions. */
+.folio-visual, #folio-image { min-width:0; }
+.folio-source-link { display:table; margin-top:10px; }
+.folio-documents { margin-top:18px; display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+.folio-documents .text-link { margin-top:0; }
