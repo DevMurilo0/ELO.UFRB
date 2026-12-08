@@ -53,6 +53,16 @@ export function enrichIndex(index, data) {
       entry.keywords = [item.year,item.date,item.location,item.vehicle,item.type,item.meta,item.category,...(item.topics || []),entry.keywords].filter(Boolean).join(" ");
     }
   }
+  // Contextual sources are not necessarily photographs of the recorded activity.
+  for (const record of f.activities.filter(item=>item.contextVisual)) {
+    const visual=record.contextVisual;
+    const entry=index.find(item=>item.href.startsWith("/idealizador/#") && item.title===visual.caption);
+    if (!entry) continue;
+    entry.title=visual.type==="historical-photo" ? "Florestan Fernandes — fotografia histórica" : visual.title;
+    entry.category=visual.type==="historical-photo" ? "Fotografias" : "Documento oficial";
+    entry.description=visual.caption;
+    entry.keywords=[record.title,record.date,visual.credit,visual.license,visual.dateLabel,visual.summary].filter(Boolean).join(" ");
+  }
   const sections = [
     ["trajetoria","Trajetória",f.trajectory[0]],["pesquisa","Pesquisa e atuação","Violência, Educação e Direitos Humanos"],
     ["formacao","Formação","Percurso acadêmico e docência"],["producao","Produção acadêmica","Livros, artigos e trabalhos selecionados"],

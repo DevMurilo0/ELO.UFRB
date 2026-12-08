@@ -447,3 +447,6 @@ assert.equal(new Set(profileImages).size,profileImages.length,"Imagens únicas n
   assert.match(profile,/CC BY 3\.0/);
   assert.match(profile,/Resolução CEJUVE nº 01\/2025/);
 }
+
+assert.ok(siteSearchIndex.some(item=>item.category==="Documento oficial"&&item.title==="Resolução CEJUVE nº 01/2025"));
+assert.ok(siteSearchIndex.some(item=>item.category==="Fotografias"&&item.title==="Florestan Fernandes — fotografia histórica"));
