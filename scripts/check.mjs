@@ -399,3 +399,12 @@ assert.match(pages.get("/publicacoes/"), /Produção acadêmica do idealizador/)
 assert.equal(media.filter(item => item.previewCrop === "alba-frame").length, 1);
 assert.equal(media.find(item => item.previewCrop === "alba-frame").id, "alba-entrevista-indexada");
 assert.equal((pages.get("/idealizador/").match(/video-preview-alba-frame/g) || []).length, 1);
+
+// All supplementary media have a clickable cover; none are presented as videos.
+{
+  const section = pages.get("/idealizador/").split('id="midia"')[1].split("</section>")[0];
+  const supplementary = media.filter(item => !item.featured);
+  assert.ok(supplementary.every(item => item.editorialCover));
+  assert.equal((section.match(/class="media-entry media-editorial-entry"/g)||[]).length,supplementary.length);
+  assert.equal((section.match(/class="media-editorial-thumb /g)||[]).length,supplementary.length);
+}

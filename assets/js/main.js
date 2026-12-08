@@ -160,6 +160,15 @@
     const source = image.getAttribute("src");
     if (source && source.startsWith("/assets/")) picture.style.setProperty("--poster-background", 'url("' + source + '")');
   }
+  // Source images are optional: reveal only successfully loaded photographs.
+  for (const image of document.querySelectorAll(".media-editorial-photo")) {
+    const reveal = () => { image.hidden = !(image.complete && image.naturalWidth > 120); };
+    image.addEventListener("load", reveal);
+    image.addEventListener("error", () => { image.hidden = true; });
+    // A hidden lazy image may never load, so enable the request but keep its visual fallback.
+    image.loading = "eager";
+    reveal();
+  }
   const remotePreviews = [...document.querySelectorAll(".video-remote-preview")];
   const upgradePreview = image => {
     if (image.dataset.upgraded) return;

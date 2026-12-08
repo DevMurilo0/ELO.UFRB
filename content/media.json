@@ -180,7 +180,15 @@
     "verificationStatus": "public_metadata_verified",
     "sourceUrl": "https://atarde.com.br/brasil/da-promessa-ao-cativeiro-baianos-ainda-enfrentam-rotina-de-trabalho-analogo-a-escravidao-1396776?_=amp",
     "kind": "Participação pública",
-    "featured": false
+    "featured": false,
+    "editorialCover": {
+      "name": "A TARDE",
+      "topic": "Brasil · Direitos sociais",
+      "type": "press",
+      "image": "https://cdn.atarde.com.br/img/Artigo-Destaque/1390000/720x850/da-promessa-ao-cativeiro-baianos-ainda-enfrentam-r0139677600202607280941-ScaleDownProportional.webp?fallback=https%3A%2F%2Fcdn.atarde.com.br%2Fimg%2FArtigo-Destaque%2F1390000%2Fda-promessa-ao-cativeiro-baianos-ainda-enfrentam-r0139677600202607280941.jpg%3Fxid%3D7156158&xid=7156158",
+      "credit": "Imagem da reportagem original",
+      "sourceUrl": "https://atarde.com.br/brasil/da-promessa-ao-cativeiro-baianos-ainda-enfrentam-rotina-de-trabalho-analogo-a-escravidao-1396776?_=amp"
+    }
   },
   {
     "id": "aratu-entrevista-2026",
@@ -196,7 +204,15 @@
     "verificationStatus": "public_metadata_verified",
     "sourceUrl": "https://aratuon.com.br/seguranca/o-que-e-o-trafico-de-luxo-como-funciona-esquema-e-conexao-com-rainha-do-privacy-/",
     "kind": "Entrevista em texto",
-    "featured": false
+    "featured": false,
+    "editorialCover": {
+      "name": "Aratu ON",
+      "topic": "Segurança pública",
+      "type": "press",
+      "image": "https://adm.aratuon.com.br/assets/0e5e89b4-2cb7-4200-bbcf-ace8bd80ec9d.jpeg?height=400&width=600",
+      "credit": "Imagem da reportagem original",
+      "sourceUrl": "https://aratuon.com.br/seguranca/o-que-e-o-trafico-de-luxo-como-funciona-esquema-e-conexao-com-rainha-do-privacy-/"
+    }
   },
   {
     "id": "massa-2025",
@@ -210,7 +226,12 @@
     "url": "https://jornalmassa.com.br/policia/agindo-como-empresas-faccoes-levam-traficantes-da-bahia-para-o-rio-1325301",
     "sourceId": "massa-entrevista-2025",
     "kind": "Entrevista em texto",
-    "featured": false
+    "featured": false,
+    "editorialCover": {
+      "name": "MASSA!",
+      "topic": "Segurança e sociedade",
+      "type": "press"
+    }
   },
   {
     "id": "bahianoticias-protestos-2013",
@@ -225,7 +246,12 @@
     "verificationStatus": "public_metadata_verified",
     "sourceUrl": "https://www.bahianoticias.com.br/principal/noticia/139605-sociologo-explica-protestos-e-decreta-039-politica-de-geracao-de-miseria-do-pt-esta-com-dias-contado.html",
     "kind": "Entrevista em texto",
-    "featured": false
+    "featured": false,
+    "editorialCover": {
+      "name": "Bahia Notícias",
+      "topic": "Política e sociedade",
+      "type": "press"
+    }
   },
   {
     "id": "jgb-saude-2019",
@@ -241,7 +267,15 @@
     "verificationStatus": "public_metadata_verified",
     "sourceUrl": "https://jornalgrandebahia.com.br/2019/09/e-necessario-falar-sobre-o-suicidio-diz-sociologo-antonio-mateus-soares-pesquisador-do-observatorio-social-da-juventude-da-ufrb/",
     "kind": "Participação pública",
-    "featured": false
+    "featured": false,
+    "editorialCover": {
+      "name": "Jornal Grande Bahia",
+      "topic": "Saúde mental",
+      "type": "press",
+      "image": "https://i0.wp.com/jornalgrandebahia.com.br/wp-content/uploads/2019/09/Pesquisador-Antonio-Mateus-Soares-sociologo-do-Observatorio-Social-da-Juventude-da-UFRB-201909101.jpg?fit=2400%2C1600&quality=100&ssl=1",
+      "credit": "Imagem da reportagem original",
+      "sourceUrl": "https://jornalgrandebahia.com.br/2019/09/e-necessario-falar-sobre-o-suicidio-diz-sociologo-antonio-mateus-soares-pesquisador-do-observatorio-social-da-juventude-da-ufrb/"
+    }
   },
   {
     "id": "ufba-jornal-2019",
@@ -256,7 +290,12 @@
     "verificationStatus": "public_metadata_verified",
     "sourceUrl": "https://repositorio.ufba.br/bitstream/ri/37259/1/2019.2%20Edi%C3%A7%C3%A3o%201.pdf#page=10",
     "kind": "Entrevista em texto",
-    "featured": false
+    "featured": false,
+    "editorialCover": {
+      "name": "Jornal Laboratório · UFBA",
+      "topic": "Entrevista · Edição 2019.2",
+      "type": "press"
+    }
   },
   {
     "id": "paredao-entrevista",
@@ -271,7 +310,12 @@
     "verificationStatus": "public_metadata_verified",
     "sourceUrl": "https://marioangelobarreto.blogspot.com/p/ideias-de-amigos.html",
     "kind": "Entrevista em texto",
-    "featured": false
+    "featured": false,
+    "editorialCover": {
+      "name": "O Paredão",
+      "topic": "Entrevista escrita",
+      "type": "press"
+    }
   },
   {
     "id": "ufrb-conexoes-2021",
@@ -286,7 +330,12 @@
     "verificationStatus": "public_metadata_verified",
     "sourceUrl": "https://www.ufrb.edu.br/portal1/component/chronoforms5/?chronoform=ver-evento&id=1267",
     "kind": "Mediação anunciada",
-    "featured": false
+    "featured": false,
+    "editorialCover": {
+      "name": "TV UFRB",
+      "topic": "Conexões 2021",
+      "type": "university"
+    }
   },
   {
     "id": "ufrb-educacao-2021",
@@ -302,7 +351,12 @@
     "verificationStatus": "public_metadata_verified",
     "sourceUrl": "https://www.ufrb.edu.br/portal1/component/chronoforms5/?chronoform=ver-evento&id=1449",
     "kind": "Mediação anunciada",
-    "featured": false
+    "featured": false,
+    "editorialCover": {
+      "name": "TV UFRB",
+      "topic": "Educação e políticas afirmativas",
+      "type": "university"
+    }
   },
   {
     "id": "ufrb-rede-apoio-2021",
@@ -317,7 +371,12 @@
     "verificationStatus": "public_metadata_verified",
     "sourceUrl": "https://www.ufrb.edu.br/portal1/component/chronoforms5/?chronoform=ver-evento&id=1453",
     "kind": "Mediação anunciada",
-    "featured": false
+    "featured": false,
+    "editorialCover": {
+      "name": "TV UFRB",
+      "topic": "Saúde mental e educação",
+      "type": "university"
+    }
   },
   {
     "id": "ufrb-ppp-2021",
@@ -332,7 +391,12 @@
     "verificationStatus": "public_metadata_verified",
     "sourceUrl": "https://www.ufrb.edu.br/portal1/component/chronoforms5/?chronoform=ver-evento&id=1494",
     "kind": "Mediação anunciada",
-    "featured": false
+    "featured": false,
+    "editorialCover": {
+      "name": "TV UFRB",
+      "topic": "Ciências Sociais",
+      "type": "university"
+    }
   },
   {
     "id": "ufrb-setembro-2021",
@@ -348,7 +412,12 @@
     "verificationStatus": "institutional_verified",
     "sourceUrl": "https://www.ufrb.edu.br/portal1/component/chronoforms5/?chronoform=ver-evento&id=1507",
     "kind": "Mediação anunciada",
-    "featured": false
+    "featured": false,
+    "editorialCover": {
+      "name": "TV UFRB",
+      "topic": "Setembro Amarelo",
+      "type": "university"
+    }
   },
   {
     "id": "ufrb-coronavirus-2020",
@@ -364,7 +433,12 @@
     "verificationStatus": "institutional_verified",
     "sourceUrl": "https://www.ufrb.edu.br/portal1/component/chronoforms5/?chronoform=ver-evento&id=952",
     "kind": "Participação pública",
-    "featured": false
+    "featured": false,
+    "editorialCover": {
+      "name": "UFRB · CISO Inter Cursos",
+      "topic": "Entrevista e mediação",
+      "type": "university"
+    }
   },
   {
     "id": "ufrb-trincheiras-2020",
@@ -380,6 +454,11 @@
     "verificationStatus": "public_metadata_verified",
     "sourceUrl": "https://www.ufrb.edu.br/portal1/component/chronoforms5/?chronoform=ver-evento&id=1103",
     "kind": "Participação pública",
-    "featured": false
+    "featured": false,
+    "editorialCover": {
+      "name": "Trincheiras de Ideias",
+      "topic": "Debate universitário",
+      "type": "university"
+    }
   }
 ]
