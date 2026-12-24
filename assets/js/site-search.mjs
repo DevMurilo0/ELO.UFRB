@@ -29,8 +29,8 @@ async function search(query, container, local) {
       found.push({entry,score});
     }
     found.sort((a,b)=>b.score-a.score || a.entry.title.localeCompare(b.entry.title,"pt-BR"));
-    status.textContent = found.length ? found.length + (found.length === 1 ? " resultado" : " resultados") : "Nenhum resultado. Experimente outro termo.";
-    for (const {entry} of found) {
+    status.textContent = found.length ? found.length + (found.length === 1 ? " resultado encontrado" : " resultados encontrados") + (local ? " nesta trajetória" : " para “" + query + "”") : "Nenhum resultado para “" + query + "”. Experimente outras palavras.";
+    const renderResult = ({entry}) => {
       const link = document.createElement("a");
       link.className = "elo-search-result";
       link.href = entry.href;
@@ -39,7 +39,21 @@ async function search(query, container, local) {
         part.textContent = text;
         link.append(part);
       }
+      const action = document.createElement("span");
+      action.className = "search-result-action";
+      action.textContent = "Ver conteúdo →";
+      link.append(action);
       list.append(link);
+    };
+    const initial = local ? 6 : found.length;
+    found.slice(0, initial).forEach(renderResult);
+    if (found.length > initial) {
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "search-show-more";
+      more.textContent = "Mostrar mais resultados (" + (found.length - initial) + ")";
+      more.addEventListener("click", () => { found.slice(initial).forEach(renderResult); more.remove(); });
+      list.append(more);
     }
   } catch {
     if (container.dataset.query === query) status.textContent = "Não foi possível carregar a pesquisa. Tente novamente.";
@@ -50,6 +64,7 @@ const page = document.querySelector(".search-page");
 if (page) {
   const query = new URLSearchParams(location.search).get("q")?.trim() || "";
   document.querySelector("#portal-query").value = query;
+  document.querySelector("#search-page-query").value = query;
   search(query,page,false);
 }
 
@@ -59,7 +74,7 @@ if (local) {
   input.addEventListener("input",()=>search(input.value.trim(),local,true));
   local.addEventListener("submit",event=>{
     event.preventDefault();
-    local.querySelector(".elo-search-result")?.focus();
+    search(input.value.trim(),local,true);
   });
 }
 
