@@ -110,11 +110,12 @@ function header(path) {
     .map(([url, label], index) => `<li><a href="${url}"${path === url || (path.startsWith("/acoes/") && url === "/acoes/") || (path === "/conteudos/" && url === "/publicacoes/") ? ' aria-current="page"' : ""}><span class="menu-number">${String(index + 1).padStart(2, "0")}</span><span class="menu-item-label">${label}</span></a></li>`)
     .join("");
   return `<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <header class="site-header"><div class="institution-bar"><div class="container"><span>Universidade Federal do Recôncavo da Bahia</span><span class="institution-mission">Ensino · Pesquisa · Extensão</span><form class="portal-query-form" role="search" aria-label="Pesquisa geral do portal" action="/busca/">
-    <input type="search" name="q" id="portal-query" aria-label="Pesquisar no site" placeholder="Pesquisar no site" required>
-    <button aria-label="Pesquisar no site">${searchIcon}</button></form></div></div>
+  <header class="site-header"><div class="institution-bar"><div class="container"><span>Universidade Federal do Recôncavo da Bahia</span><span class="institution-mission">Ensino · Pesquisa · Extensão</span></div></div>
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="ELO INSTITUCIONAL, início">${mark}<span>ELO <strong class="brand-second">INSTITUCIONAL</strong><small>Universidade em rede</small></span></a>
+    <form class="portal-query-form" role="search" aria-label="Pesquisa geral do portal" action="/busca/">
+    <input type="search" name="q" id="portal-query" aria-label="Pesquisar no site" placeholder="Pesquisar no site" required>
+    <button aria-label="Pesquisar no site">${searchIcon}</button></form>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="menu-toggle-copy" aria-hidden="true"><span class="menu-label">MENU</span><span class="menu-close-label">FECHAR</span></span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
     <div class="menu-backdrop" aria-hidden="true"></div><div class="menu-layers" aria-hidden="true"><i class="menu-layer-orange"></i><i class="menu-layer-blue"></i></div>
     <nav id="primary-nav" aria-label="Navegação principal"><div class="menu-panel-header"><span>MENU</span><span>ELO INSTITUCIONAL</span></div><ol class="menu-list">${menuItems}</ol><div class="menu-socials"><p>CANAIS</p><div>${menuSocials}</div></div><div class="menu-panel-mark" aria-hidden="true">${mark}</div></nav>
@@ -449,7 +450,7 @@ for (const group of data.idealizador.portfolioCatalog.groups) {
 await writeFile(join(root,"assets/search-index.json"), JSON.stringify(index)+"\n");
 await mkdir(join(root,"busca"), {recursive:true});
 await writeFile(join(root,"busca/index.html"),page("/busca/","Pesquisa no portal | ELO INSTITUCIONAL","Resultados da pesquisa em todo o portal ELO.",
-  '<section class="section"><div class="container search-page"><p class="eyebrow">Pesquisa geral</p><h1>Resultados da pesquisa</h1><p role="status" data-search-message></p><div data-search-list></div></div></section>'));
+  '<section class="section"><div class="container search-page"><p class="eyebrow">Pesquisa geral</p><h1>Pesquisa no portal</h1><p class="search-intro">Encontre ações, publicações e histórias do ELO.</p><form class="search-page-form" role="search" action="/busca/"><label for="search-page-query">O que você procura?</label><div class="search-page-field"><input id="search-page-query" name="q" type="search" placeholder="Digite um assunto ou palavra-chave" required><button type="submit">Pesquisar</button></div></form><p role="status" data-search-message></p><div data-search-list></div></div></section>'));
 await writeFile(
   join(root, "404.html"),
   page(

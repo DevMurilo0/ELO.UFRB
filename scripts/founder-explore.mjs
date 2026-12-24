@@ -10,9 +10,9 @@ export function founderUi(founder, sources, formatDate, esc, picture) {
   };
   const portfolioDocuments = '<div class="folio-documents"><a class="text-link" href="'+esc(catalog.selectionDocument)+'" target="_blank" rel="noopener noreferrer">Consultar portfólio em PDF · 53 páginas selecionadas ↗</a>'+(catalog.document?'<a class="text-link" href="'+esc(catalog.document)+'">Baixar apresentação original · PowerPoint ↗</a>':'')+'</div>';
   const localSearch = `<form role="search" class="profile-search" aria-label="Pesquisa do idealizador">
-    <label for="profile-query">Pesquisar nesta trajetória</label>
-    <div class="profile-query-field">${searchIcon}<input id="profile-query" type="search" placeholder="Tema, obra ou atividade" autocomplete="off"></div>
-    <p data-search-message role="status"></p><div data-search-list></div></form>`;
+    <div class="profile-search-heading"><label for="profile-query">Busque na trajetória</label><span>Pesquise por tema, obra ou atividade</span></div>
+    <div class="profile-query-field">${searchIcon}<input id="profile-query" type="search" placeholder="Ex.: educação, entrevista, livro" autocomplete="off"><button type="submit">Buscar</button></div>
+    <div class="profile-search-results"><p data-search-message role="status" aria-live="polite"></p><div data-search-list></div></div></form>`;
 
   const contextVisual = record => {
     const visual = record.contextVisual;
