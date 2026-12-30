@@ -22,6 +22,13 @@
     header.classList.toggle("is-scrolled", window.scrollY > 18);
   updateHeader();
   addEventListener("scroll", updateHeader, { passive: true });
+  // The landing section fills the actual space below the responsive header.
+  const measureHeader = () => document.documentElement.style.setProperty(
+    "--site-header-height", `${header.getBoundingClientRect().height}px`,
+  );
+  measureHeader();
+  if ("ResizeObserver" in window) new ResizeObserver(measureHeader).observe(header);
+  else addEventListener("resize", measureHeader, { passive: true });
   const button = document.querySelector(".menu-toggle");
   const nav = document.querySelector("#primary-nav");
   const backdrop = document.querySelector(".menu-backdrop");
@@ -266,8 +273,8 @@
 
   // Internal navigation keeps the existing page transition, including returns home.
   const internalArrival = document.documentElement.classList.contains("transition-arrival");
-  if (entry && hero && !internalArrival && !reducedMotion.matches && "animate" in Element.prototype) {
-    const duration = 2100;
+  if (entry && hero && !internalArrival && !location.hash && window.scrollY < 18 && !reducedMotion.matches && "animate" in Element.prototype) {
+    const duration = 1850;
     const circles = [...hero.querySelectorAll(".hero-orbits i")];
     const markers = [...entry.querySelectorAll(".elo-entry-ball")];
     const heroCopy = [...hero.querySelectorAll(".hero-center-copy > *")];
@@ -283,26 +290,6 @@
       return t ** 3 * (t * (t * 6 - 15) + 10);
     };
     const mix = (a, b, t) => a + (b - a) * t;
-    const hermiteProgress = (t, startSlope, endSlope) => {
-      const t2 = t * t;
-      const t3 = t2 * t;
-      return (-2 * t3 + 3 * t2) + startSlope * (t3 - 2 * t2 + t) + endSlope * (t3 - t2);
-    };
-    const bezier = (a, b, c, d, t) => {
-      const inverse = 1 - t;
-      return inverse ** 3 * a + 3 * inverse ** 2 * t * b + 3 * inverse * t ** 2 * c + t ** 3 * d;
-    };
-    const bezierProgress = (progress, x1, y1, x2, y2) => {
-      let lower = 0;
-      let upper = 1;
-      let parameter = progress;
-      for (let iteration = 0; iteration < 10; iteration++) {
-        parameter = (lower + upper) / 2;
-        if (bezier(0, x1, x2, 1, parameter) < progress) lower = parameter;
-        else upper = parameter;
-      }
-      return bezier(0, y1, y2, 1, parameter);
-    };
     document.documentElement.classList.add("elo-entry-running");
     heroCopy.forEach((node) => node.classList.add("hero-entry-copy"));
     circles.forEach((node) => { node.style.visibility = "hidden"; });
@@ -318,6 +305,10 @@
       window.visualViewport?.removeEventListener("resize", queueMeasure);
       window.visualViewport?.removeEventListener("scroll", queueMeasure);
       removeEventListener("pagehide", finish);
+      removeEventListener("pointerdown", finish);
+      removeEventListener("keydown", finish);
+      removeEventListener("wheel", finish);
+      removeEventListener("touchstart", finish);
       reducedMotion.removeEventListener("change", onMotionChange);
       animations.forEach((animation) => animation.cancel());
       circles.forEach((node) => { node.style.visibility = ""; });
@@ -330,16 +321,11 @@
 
     // Read LAST without cancelling the current transforms (also works during resize).
     const getEntryCenter = () => {
-      const viewport = window.visualViewport;
-      if (viewport) {
-        return {
-          x: viewport.offsetLeft + viewport.width / 2,
-          y: viewport.offsetTop + viewport.height / 2,
-        };
-      }
+      // Keep the constellation in the visible hero, even when the header changes height.
+      const bounds = hero.getBoundingClientRect();
       return {
-        x: document.documentElement.clientWidth / 2,
-        y: document.documentElement.clientHeight / 2,
+        x: bounds.left + bounds.width / 2,
+        y: (Math.max(0, bounds.top) + Math.min(bounds.bottom, innerHeight)) / 2,
       };
     };
     const measure = () => {
@@ -360,63 +346,30 @@
       });
     };
     const pose = (geometry, index, t) => {
-      const mobile = innerWidth <= 760;
-      const radius = mobile ? Math.max(75, Math.min(95, innerWidth * .22)) : Math.max(110, Math.min(135, innerWidth * .085));
-      const exitAt = .5;
-      const targetAngle = Math.atan2(geometry.y - geometry.firstY, geometry.x - geometry.firstX);
-      const turns = 1.12;
-      const orbitVariation = .028;
-      const startAngle = targetAngle - turns * Math.PI * 2;
-      const orbitProgress = Math.min(1, t / exitAt);
-      // Nearly uniform orbit, with a small organic variation and a wider final arc.
-      const angularProgress = orbitProgress - Math.sin(orbitProgress * Math.PI * 2) * orbitVariation;
-      const angle = startAngle + turns * Math.PI * 2 * angularProgress;
-      const openRadius = radius * (1 + .22 * smoother((orbitProgress - .68) / .32));
-      const orbitX = geometry.firstX + Math.cos(angle) * openRadius;
-      const orbitY = geometry.firstY + Math.sin(angle) * openRadius;
-      const orbitEndSize = geometry.firstWidth * 1.08;
-      const growthStartSlope = .07 / .72;
-      const orbitSizeRange = geometry.firstWidth * (1.08 - .32);
-      const orbitEndSlope = (geometry.width - orbitEndSize) * growthStartSlope * exitAt / (orbitSizeRange * (1 - exitAt));
-      const orbitGrowth = hermiteProgress(orbitProgress, .12, orbitEndSlope);
-      const orbitSize = geometry.firstWidth * mix(.32, 1.08, orbitGrowth);
-
-      if (t <= exitAt) {
-        return { x: orbitX, y: orbitY, width: orbitSize, height: orbitSize };
-      }
-
-      // The orbit ends on the target's radial angle. A cubic curve preserves the
-      // orbital tangent first, then bends outward and decelerates into the hero.
-      const rawTransfer = (t - exitAt) / (1 - exitAt);
-      const transferX1 = .32;
-      const transferY1 = .34;
-      const transfer = bezierProgress(rawTransfer, transferX1, transferY1, .28, 1);
-      const growth = bezierProgress(rawTransfer, .72, .07, .7, 1);
-      const tangentX = -Math.sin(targetAngle);
-      const tangentY = Math.cos(targetAngle);
-      const distance = Math.hypot(geometry.x - orbitX, geometry.y - orbitY);
-      const radialX = Math.cos(targetAngle);
-      const radialY = Math.sin(targetAngle);
-      const orbitEndAngularRate = turns * Math.PI * 2 * (1 - Math.PI * 2 * orbitVariation) / exitAt;
-      const transferStartRate = (transferY1 / transferX1) / (1 - exitAt);
-      const matchedControl = openRadius * orbitEndAngularRate / (3 * transferStartRate);
-      const firstControl = Math.min(matchedControl, Math.max(distance * 1.4, openRadius * .12));
-      const finalControl = Math.min(distance * .22, Math.max(openRadius, geometry.width * .28));
-      const control1X = orbitX + tangentX * firstControl;
-      const control1Y = orbitY + tangentY * firstControl;
-      const control2X = geometry.x - radialX * finalControl;
-      const control2Y = geometry.y - radialY * finalControl;
+      const radius = Math.max(68, Math.min(124, innerWidth * .16));
+      const dx = geometry.x - geometry.firstX;
+      const dy = geometry.y - geometry.firstY;
+      const targetAngle = Math.atan2(dy, dx);
+      // A compact constellation turns, opens and spreads continuously into
+      // the final composition. Slightly different phases soften the motion.
+      const turn = smoother(t / (.68 + index * .025));
+      const angle = targetAngle - Math.PI * 2 * 1.04 * (1 - turn);
+      const opening = mix(.50, 1.06, smooth(t / .33));
+      const spread = smoother((t - .29) / .71);
+      const distance = mix(radius * opening, Math.hypot(dx, dy), spread);
+      const smallSize = geometry.firstWidth * mix(.38, 1.08, smooth(t / .42));
+      const growth = smoother((t - .36) / .64);
       return {
-        x: bezier(orbitX, control1X, control2X, geometry.x, transfer),
-        y: bezier(orbitY, control1Y, control2Y, geometry.y, transfer),
-        width: mix(orbitSize, geometry.width, growth),
-        height: mix(orbitSize, geometry.height, growth),
+        x: geometry.firstX + Math.cos(angle) * distance,
+        y: geometry.firstY + Math.sin(angle) * distance,
+        width: mix(smallSize, geometry.width, growth),
+        height: mix(smallSize, geometry.height, growth),
       };
     };
     const keyframes = (geometry, index, from = 0, current) => {
       const firstPose = pose(geometry, index, from);
-      return Array.from({ length: 181 }, (_, step) => {
-        const fraction = step / 180;
+      return Array.from({ length: 121 }, (_, step) => {
+        const fraction = step / 120;
         const t = mix(from, 1, fraction);
         const point = pose(geometry, index, t);
         if (current) {
@@ -428,7 +381,7 @@
         return {
           offset: fraction,
           transform: `translate3d(${point.x - geometry.x}px, ${point.y - geometry.y}px, 0) scale(${point.width / geometry.width}, ${point.height / geometry.height})`,
-          opacity: geometry.opacity * smooth(t / .085),
+          opacity: geometry.opacity * smooth(t / .12),
         };
       });
     };
@@ -457,11 +410,11 @@
       finalOpacities = geometry.map((item) => item.opacity); // All layout reads precede all animation writes.
       const backdrop = entry.animate([
         { opacity: 1, offset: 0 },
-        { opacity: 1, offset: .5 },
-        { opacity: .6, offset: .7 },
-        { opacity: .2, offset: .86 },
+        { opacity: 1, offset: .28 },
+        { opacity: .55, offset: .55 },
+        { opacity: 0, offset: .80 },
         { opacity: 0, offset: 1 },
-      ], { duration, fill: "both", easing: "cubic-bezier(.22,.61,.24,1)" });
+      ], { duration, fill: "both" });
       animations.push(backdrop);
       flights = circles.map((node, index) => {
         // Easing is sampled into the curved path, not a linear orbital motion.
@@ -470,14 +423,17 @@
         animations.push(animation);
         return animation;
       });
-      const reveal = (node, delay, blur = true) => {
+      const reveal = (node, delay, rise = 0, revealDuration = 560) => {
         animations.push(node.animate([
-          { opacity: 0, filter: blur ? "blur(7px)" : "none", transform: "translate3d(0, 7px, 0)" },
-          { opacity: 1, filter: "blur(0px)", transform: "translate3d(0, 0, 0)" },
-        ], { duration: 400, delay, fill: "both", easing: "cubic-bezier(.22,.75,.18,1)" }));
+          { opacity: 0, transform: `translate3d(0, ${rise}px, 0)` },
+          { opacity: 1, transform: "translate3d(0, 0, 0)" },
+        ], { duration: revealDuration, delay, fill: "both", easing: "cubic-bezier(.16,1,.3,1)" }));
       };
-      reveal(header, 1550, false);
-      heroCopy.forEach((node, index) => reveal(node, 1560 + index * 30));
+      // Let navigation and text appear while the circles are still in motion.
+      // Opacity only on the header, so its fixed menu does not become contained.
+      animations.push(header.animate([{ opacity: 0 }, { opacity: 1 }],
+        { duration: 460, delay: 300, fill: "both", easing: "ease-out" }));
+      heroCopy.forEach((node, index) => reveal(node, 670 + index * 90, index === 1 ? 32 : 21));
       const startTime = document.timeline.currentTime;
       animations.forEach((animation) => { animation.startTime = startTime; });
       backdrop.finished.then(finish).catch(() => {});
@@ -490,6 +446,9 @@
       window.visualViewport?.addEventListener("scroll", queueMeasure, { passive: true });
       addEventListener("pagehide", finish, { once: true });
       reducedMotion.addEventListener("change", onMotionChange);
+      // Never delay a user's first action to complete the animation.
+      for (const type of ["pointerdown", "keydown", "wheel", "touchstart"])
+        addEventListener(type, finish, { once: true, passive: true });
       // Fonts may settle later; retarget without delaying the introduction.
       document.fonts?.ready.then(() => { if (!finished) queueMeasure(); });
     });
