@@ -3420,7 +3420,7 @@ html:not(.transition-enabled) .page-transition {
   html:not(.elo-entry-running) .hero-orbits i {
     pointer-events: auto;
   }
-  html:not(.elo-entry-running) .hero-orbits i:hover {
+  html:not(.elo-entry-running) .hero-centered:not(.hero-awaiting-pointer) .hero-orbits i:hover {
     transform: scale(1.065);
   }
 }
@@ -6220,46 +6220,10 @@ main [id^="busca-"] { scroll-margin-top: 140px; }
   .profile-query-field button, .search-page-field button { padding-inline: 12px; }
   .elo-search-result strong { font-size: 17px; }
 }
-/* Cabeçalho: a busca tem sua própria área, e os oito destinos ganham espaço. */
-@media (min-width: 1181px) {
-  .header-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    row-gap: 10px;
-    padding-block: 13px 4px;
-  }
-  .header-inner .brand { grid-column: 1; grid-row: 1; justify-self: start; }
-  .header-inner .portal-query-form {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-    width: clamp(250px, 22vw, 310px);
-    margin: 0;
-    min-height: 44px;
-  }
-  .header-inner #primary-nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-content: space-between;
-    margin: 0;
-    gap: 10px;
-    border-top: 1px solid var(--line);
-    font-size: clamp(16px, 1.25vw, 18px);
-    font-weight: 600;
-  }
-  .header-inner .menu-list a { min-height: 48px; padding: 12px 9px; }
-  .header-inner .menu-list a::after { bottom: 5px; left: 9px; right: 9px; }
-}
-@media (max-width: 1180px) {
-  .js-enabled .menu-toggle { min-height: 52px; font-size: 15px; }
-}
-@media (max-width: 420px) {
-  .js-enabled .header-inner { padding-inline: 16px; }
-  .header-inner .brand { gap: 8px; min-width: 0; }
-  .header-inner .brand-circles { flex: 0 0 36px; }
-  .header-inner .brand-second { display: block; }
-  .header-inner .brand small { margin-top: 3px; }
-  .js-enabled .menu-toggle { padding-inline: 10px; gap: 7px; }
+@media(min-width:1181px) and (max-width:1550px) {
+  .header-inner { display: grid; grid-template-columns: auto minmax(0,1fr); padding-block: 10px; }
+  .header-inner #primary-nav { grid-column: 2; grid-row: 1; justify-content: flex-end; margin-left: 20px; gap: clamp(10px,1.2vw,18px); }
+  .header-inner .portal-query-form { grid-column: 1 / -1; grid-row: 2; justify-self: end; width: 250px; margin: 0 0 2px; }
 }
 
 /* Abertura: eixo único, ritmo vertical constante e altura real da primeira tela. */

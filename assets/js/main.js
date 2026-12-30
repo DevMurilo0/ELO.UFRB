@@ -274,13 +274,14 @@
   // Internal navigation keeps the existing page transition, including returns home.
   const internalArrival = document.documentElement.classList.contains("transition-arrival");
   if (entry && hero && !internalArrival && !location.hash && window.scrollY < 18 && !reducedMotion.matches && "animate" in Element.prototype) {
-    const duration = 1850;
+    const duration = 2000;
     const circles = [...hero.querySelectorAll(".hero-orbits i")];
     const markers = [...entry.querySelectorAll(".elo-entry-ball")];
     const heroCopy = [...hero.querySelectorAll(".hero-center-copy > *")];
     const animations = [];
     let flights = [];
     let finalOpacities;
+    let lastGeometry;
     let finished = false;
     let resizeFrame;
     let observer;
@@ -291,6 +292,7 @@
     };
     const mix = (a, b, t) => a + (b - a) * t;
     document.documentElement.classList.add("elo-entry-running");
+    hero.classList.add("hero-awaiting-pointer");
     heroCopy.forEach((node) => node.classList.add("hero-entry-copy"));
     circles.forEach((node) => { node.style.visibility = "hidden"; });
     header.style.opacity = "0";
@@ -316,6 +318,9 @@
       heroCopy.forEach((node) => node.classList.remove("hero-entry-copy"));
       entry.remove();
       document.documentElement.classList.remove("elo-entry-running");
+      // A stationary mouse must not trigger an extra scale at the handoff.
+      hero.addEventListener("pointermove", () => hero.classList.remove("hero-awaiting-pointer"),
+        { once: true, passive: true });
     };
     const onMotionChange = () => { if (reducedMotion.matches) finish(); };
 
@@ -350,15 +355,16 @@
       const dx = geometry.x - geometry.firstX;
       const dy = geometry.y - geometry.firstY;
       const targetAngle = Math.atan2(dy, dx);
-      // A compact constellation turns, opens and spreads continuously into
-      // the final composition. Slightly different phases soften the motion.
-      const turn = smoother(t / (.68 + index * .025));
+      // Let rotation, travel and growth overlap almost to the end. Cubic
+      // landing curves keep visible momentum during the last few frames,
+      // then arrive at the resting layout with zero velocity.
+      const turn = smoother(t / (.78 + index * .025));
       const angle = targetAngle - Math.PI * 2 * 1.04 * (1 - turn);
       const opening = mix(.50, 1.06, smooth(t / .33));
-      const spread = smoother((t - .29) / .71);
+      const spread = smooth((t - .34) / .66);
       const distance = mix(radius * opening, Math.hypot(dx, dy), spread);
       const smallSize = geometry.firstWidth * mix(.38, 1.08, smooth(t / .42));
-      const growth = smoother((t - .36) / .64);
+      const growth = smooth((t - .39) / .61);
       return {
         x: geometry.firstX + Math.cos(angle) * distance,
         y: geometry.firstY + Math.sin(angle) * distance,
@@ -372,6 +378,11 @@
         const fraction = step / 120;
         const t = mix(from, 1, fraction);
         const point = pose(geometry, index, t);
+        if (step === 120) {
+          // Exact CSS rest state: no fractional transform or opacity change
+          // when the Web Animations effects are released.
+          return { offset: 1, transform: "none", opacity: geometry.opacity };
+        }
         if (current) {
           // Preserve the visible position and decay the resize correction smoothly.
           const correction = 1 - smooth(fraction);
@@ -396,6 +407,13 @@
           return { x: r.left + r.width / 2, y: r.top + r.height / 2, width: r.width, height: r.height };
         });
         const geometry = measure();
+        // The observer fires on setup and font loading even if nothing
+        // moved. Don't restart the flight for those notifications.
+        const changed = geometry.some((item, index) =>
+          ["x", "y", "width", "height", "firstX", "firstY", "firstWidth", "firstHeight"]
+            .some((key) => Math.abs(item[key] - lastGeometry[index][key]) > .5));
+        if (!changed) return;
+        lastGeometry = geometry;
         flights.forEach((animation, index) => {
           animation.effect.setKeyframes(keyframes(geometry[index], index, now / duration, current[index]));
           animation.effect.updateTiming({ duration: duration - now });
@@ -407,6 +425,7 @@
       if (finished) return;
       if (reducedMotion.matches) { finish(); return; }
       const geometry = measure();
+      lastGeometry = geometry;
       finalOpacities = geometry.map((item) => item.opacity); // All layout reads precede all animation writes.
       const backdrop = entry.animate([
         { opacity: 1, offset: 0 },
@@ -423,7 +442,7 @@
         animations.push(animation);
         return animation;
       });
-      const reveal = (node, delay, rise = 0, revealDuration = 560) => {
+      const reveal = (node, delay, rise = 0, revealDuration = 640) => {
         animations.push(node.animate([
           { opacity: 0, transform: `translate3d(0, ${rise}px, 0)` },
           { opacity: 1, transform: "translate3d(0, 0, 0)" },
@@ -433,7 +452,7 @@
       // Opacity only on the header, so its fixed menu does not become contained.
       animations.push(header.animate([{ opacity: 0 }, { opacity: 1 }],
         { duration: 460, delay: 300, fill: "both", easing: "ease-out" }));
-      heroCopy.forEach((node, index) => reveal(node, 670 + index * 90, index === 1 ? 32 : 21));
+      heroCopy.forEach((node, index) => reveal(node, 670 + index * 105, index === 1 ? 32 : 21));
       const startTime = document.timeline.currentTime;
       animations.forEach((animation) => { animation.startTime = startTime; });
       backdrop.finished.then(finish).catch(() => {});
